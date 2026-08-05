@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>JFT & SSW SKILLS MOCK TEST - Construction Civil</title>
+<style>
+  :root{
+    --brown-dk:#241407; --brown-dk2:#3a2410;
+    --orange:#f0a030; --orange-deep:#d9862a;
+    --cream:#f6ecd6; --cream2:#fbf5e8;
+    --green:#1fa24a; --green-bg:#e1f7e6; --green-b:#1fa24a;
+    --red:#e5323a; --red-bg:#fde3e3;
+    --purple:#7a4fd1;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;font-family:'Segoe UI','Hind Siliguri',Arial,sans-serif;background:var(--cream);-webkit-user-select:none;user-select:none;}
+  body{-webkit-touch-callout:none;}
+
+  .screen{min-height:100vh;background:linear-gradient(160deg,var(--brown-dk),var(--brown-dk2));display:flex;align-items:center;justify-content:center;padding:30px 20px;}
+  .card{background:var(--cream2);border:2px solid var(--orange);border-radius:18px;padding:32px 26px;max-width:380px;width:100%;text-align:center;}
+  .emoji{font-size:34px;margin-bottom:8px;}
+  .card h1{margin:0 0 6px;color:var(--brown-dk);font-size:19px;letter-spacing:.5px;}
+  .sub{font-size:12px;color:var(--orange-deep);font-weight:800;letter-spacing:1px;margin:0 0 22px;text-transform:uppercase;}
+  .grid{display:flex;flex-direction:column;gap:14px;text-align:left;margin-bottom:18px;}
+  .grid label{font-size:13px;font-weight:700;color:#3a2410;display:flex;flex-direction:column;gap:5px;}
+  .grid input{font-size:14px;padding:12px 14px;border-radius:10px;border:1.5px solid #d8c9a3;font-family:inherit;background:#fff;}
+  .btn{width:100%;background:var(--brown-dk);color:var(--orange);border:2px solid var(--orange);border-radius:12px;padding:13px;font-size:15px;font-weight:800;cursor:pointer;}
+  .btn:disabled{opacity:.5;}
+  .msg-err{font-size:12px;color:var(--red);font-weight:700;min-height:16px;margin:6px 0 4px;}
+  .foot{margin-top:18px;padding-top:14px;border-top:1px dashed #d8c9a3;font-size:12px;color:#6b5a3f;}
+  .foot b{color:var(--green);}
+
+  .set-btn{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1.5px solid #ecdcb8;border-radius:12px;padding:14px 16px;margin-bottom:10px;font-weight:700;color:#2a1b0c;cursor:pointer;text-align:left;}
+  .set-btn .tag{font-size:11px;font-weight:800;padding:3px 10px;border-radius:10px;}
+  .set-btn .tag.pass{background:var(--green-bg);color:var(--green);}
+  .set-btn .tag.fail{background:var(--red-bg);color:var(--red);}
+  .set-btn .tag.new{background:#eadfc4;color:#6b5a3f;}
+  .set-btn.disabled{opacity:.45;pointer-events:none;}
+
+  .test-wrap{max-width:520px;margin:0 auto;padding-bottom:100px;display:none;position:relative;}
+  .tp-header{background:linear-gradient(160deg,var(--brown-dk),var(--brown-dk2));padding:22px 20px 18px;text-align:center;}
+  .field-record{color:var(--orange);font-size:11px;font-weight:800;letter-spacing:2px;margin-bottom:8px;}
+  .tp-title{color:#fdf6e6;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;}
+  .tp-meta{color:var(--orange);font-size:13px;font-weight:700;margin:10px 0 6px;}
+  .timer{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--orange-deep);border-radius:30px;padding:8px 16px;color:var(--orange);font-size:13px;font-weight:800;}
+  .timer.low{color:var(--red);border-color:var(--red);}
+
+  .progress-wrap{background:var(--cream2);margin:0 16px;margin-top:-8px;border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:12px;border:1px solid #ecdcb8;position:relative;top:16px;}
+  .progress-track{flex:1;height:8px;background:#eadfc4;border-radius:6px;overflow:hidden;}
+  .progress-fill{height:100%;background:var(--orange);width:0%;transition:.3s;}
+  .progress-label{font-size:13px;font-weight:800;color:#3a2410;white-space:nowrap;}
+
+  .qcard{background:var(--cream2);border:1px solid #ecdcb8;border-left:4px solid var(--orange);border-radius:14px;padding:20px 16px 18px;margin:34px 16px 16px;position:relative;}
+  .qbubble{position:absolute;top:-18px;left:10px;background:var(--brown-dk);color:#fff;font-weight:800;font-size:13px;width:36px;height:34px;border-radius:50% 50% 50% 6px;display:flex;align-items:center;justify-content:center;}
+  .qtop{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;}
+  .qcat{color:var(--orange-deep);font-size:11.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;}
+  .qtext{color:#2a1b0c;font-size:16px;font-weight:600;line-height:1.9;margin-bottom:14px;}
+  ruby{ruby-align:center;} rt{font-size:10px;color:#8a6f45;font-weight:600;}
+
+  .photo-evid{position:relative;border:2px solid var(--purple);border-radius:10px;overflow:hidden;margin-bottom:14px;max-width:280px;}
+  .photo-evid img{width:100%;display:block;}
+  .photo-evid .tag{position:absolute;bottom:6px;right:6px;background:var(--purple);color:#fff;font-size:10px;font-weight:800;padding:3px 8px;border-radius:6px;}
+
+  .opt{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #ecdcb8;border-radius:10px;padding:12px 14px;margin-bottom:9px;font-size:15px;color:#2a1b0c;cursor:pointer;}
+  .opt .badge{width:26px;height:26px;border-radius:50%;border:2px solid #3a2410;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12.5px;flex-shrink:0;color:#3a2410;}
+  .opt.selected{border-color:var(--brown-dk);background:#fbf3df;}
+  .opt.selected .badge{background:var(--brown-dk);color:#fff;border-color:var(--brown-dk);}
+
+  .checkout-bar{position:fixed;left:0;right:0;bottom:0;padding:14px 16px;background:linear-gradient(0deg,var(--cream) 70%,transparent);}
+  .checkout-btn{max-width:488px;margin:0 auto;display:block;width:100%;background:var(--brown-dk);color:var(--orange);border:2px solid var(--orange);border-radius:12px;padding:15px;font-size:15px;font-weight:800;cursor:pointer;}
+
+  .tally-card{background:linear-gradient(160deg,var(--brown-dk),var(--brown-dk2));border:2px solid var(--orange);border-radius:16px;padding:22px 20px;margin:24px 16px;text-align:center;}
+  .tally-label{color:var(--orange);font-size:11px;font-weight:800;letter-spacing:2px;margin-bottom:6px;}
+  .tally-score{color:var(--orange);font-size:38px;font-weight:900;margin-bottom:10px;}
+  .tally-pill{display:inline-block;padding:6px 18px;border-radius:20px;font-weight:800;font-size:14px;margin-bottom:10px;}
+  .tally-pill.pass{background:var(--green-bg);color:var(--green);}
+  .tally-pill.fail{background:var(--red-bg);color:var(--red);}
+  .tally-note{color:#d9c9a8;font-size:12px;line-height:1.6;}
+  .tally-btn{margin-top:14px;background:var(--orange);color:var(--brown-dk);border:none;border-radius:10px;padding:11px 18px;font-weight:800;font-size:13px;cursor:pointer;}
+  .tally-foot{text-align:center;color:#8a6f45;font-size:11px;padding:16px;line-height:1.7;}
+
+  .loading{text-align:center;color:var(--orange);font-weight:700;padding:40px 20px;}
+
+  .wm-layer{position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.12;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='210'><text x='0' y='60' transform='rotate(-24 150 100)' font-size='16' font-weight='bold' font-family='Arial' fill='%23241407'>JFT and SSW SKILLS MOCK TEST</text><text x='0' y='90' transform='rotate(-24 150 100)' font-size='13' font-family='Arial' fill='%23241407'>WhatsApp</text><text x='0' y='115' transform='rotate(-24 150 100)' font-size='13' font-family='Arial' fill='%23241407'>01410 530650</text></svg>");
+    background-repeat:repeat;
+  }
+</style>
+</head>
+<body oncontextmenu="return false;">
+
+<div class="wm-layer"></div>
+
+<!-- LOGIN SCREEN -->
+<div class="screen" id="loginScreen">
+  <div class="card">
+    <div class="emoji">🏗️📋</div>
+    <h1>JFT & SSW SKILLS MOCK TEST</h1>
+    <p class="sub">CONSTRUCTION 🏗️ CIVIL</p>
+    <form id="loginForm" onsubmit="doLogin(event)">
+      <div class="grid">
+        <label>Student ID<input type="text" id="loginId" placeholder="আইডি লিখুন" required></label>
+        <label>Password<input type="text" id="loginPass" placeholder="পাসওয়ার্ড লিখুন" required></label>
+      </div>
+      <div class="msg-err" id="loginError"></div>
+      <button type="submit" class="btn" id="loginBtn">🔒 প্রবেশ করুন</button>
+    </form>
+    <div class="foot">📲 WhatsApp: <b>01410 530650</b><br>JFT & SSW SKILLS MOCK TEST</div>
+  </div>
+</div>
+
+<!-- SET SELECT SCREEN -->
+<div class="screen" id="setScreen" style="display:none;">
+  <div class="card" style="max-width:420px;">
+    <div class="emoji">🗂️</div>
+    <h1 id="welcomeName">স্বাগতম</h1>
+    <p class="sub">তোমার Set বেছে নাও</p>
+    <div id="setList" style="text-align:left;"></div>
+    <div class="msg-err" id="setError"></div>
+    <div class="foot">প্রতি Set-এ সর্বোচ্চ <b id="maxAttemptsLbl">৩</b> বার পরীক্ষা দেওয়া যাবে</div>
+  </div>
+</div>
+
+<!-- TEST SCREEN -->
+<div class="test-wrap" id="testWrap">
+  <div class="tp-header">
+    <div class="field-record">FIELD RECORD · LIVE EXAM</div>
+    <div class="tp-title">🏗️ Construction Civil — Set <span id="setNoLabel"></span></div>
+    <div class="tp-meta">🏆 TOTAL: 100 MARKS &nbsp;·&nbsp; ✅ PASS MARK: 65%</div>
+    <div class="timer" id="timerBox">⏱️ <span id="timerText">40:00</span></div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+    <div class="progress-label" id="progLabel">0/0</div>
+  </div>
+
+  <div id="qList"><div class="loading">প্রশ্ন লোড হচ্ছে...</div></div>
+
+  <div class="checkout-bar" id="checkoutBar" style="display:none;">
+    <button class="checkout-btn" onclick="submitExam()">🚀 চেক-আউট ▶ ফলাফল</button>
+  </div>
+</div>
+
+<script>
+/* ================== CONFIG ================== */
+const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzcvoG1WGkwMSXGjUtliRmhmucIGS65WWiRsBoH_BeiGv1FDg3yCenylWDA5VB8ABMT3A/exec';
+const ANS_MAP = {A:0,B:1,C:2,D:3};
+const BADGE = ['A','B','C','D'];
+
+function getBrowserToken(){
+  let t = localStorage.getItem('civil_browser_token');
+  if(!t){
+    t = 'bt_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+    localStorage.setItem('civil_browser_token', t);
+  }
+  return t;
+}
+
+async function apiCall(payload){
+  const res = await fetch(WEB_APP_URL, { method:'POST', body: JSON.stringify(payload) });
+  return res.json();
+}
+
+function parseFurigana(t){
+  if(!t) return '';
+  return String(t).replace(/([^\[\]]+)\[([^\[\]]+)\]/g, '<ruby>$1<rt>$2</rt></ruby>');
+}
+
+/* ================== STATE ================== */
+let session = null;      // login response
+let studentId = '';
+let currentSet = null;
+let questions = [];
+let answers = [];
+let timerInterval = null;
+let secondsLeft = 0;
+let submitted = false;
+
+/* ================== LOGIN ================== */
+async function doLogin(e){
+  e.preventDefault();
+  const id = document.getElementById('loginId').value.trim();
+  const pass = document.getElementById('loginPass').value.trim();
+  const errBox = document.getElementById('loginError');
+  const btn = document.getElementById('loginBtn');
+  errBox.textContent = '';
+  btn.disabled = true; btn.textContent = 'যাচাই হচ্ছে...';
+  try{
+    const resp = await apiCall({ action:'login', id, password: pass, browserToken: getBrowserToken() });
+    if(!resp.ok){
+      errBox.textContent = resp.error || 'লগইন ব্যর্থ হয়েছে';
+      btn.disabled = false; btn.textContent = '🔒 প্রবেশ করুন';
+      return;
+    }
+    session = resp;
+    studentId = id;
+    showSetScreen();
+  }catch(err){
+    errBox.textContent = '⚠️ সার্ভারে যোগাযোগ করা যাচ্ছে না, আবার চেষ্টা করো';
+    btn.disabled = false; btn.textContent = '🔒 প্রবেশ করুন';
+  }
+}
+
+/* ================== SET SELECTION ================== */
+function showSetScreen(){
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('setScreen').style.display = 'flex';
+  document.getElementById('welcomeName').textContent = 'স্বাগতম, ' + (session.name || studentId);
+  document.getElementById('maxAttemptsLbl').textContent = session.maxAttempts || 3;
+
+  const list = document.getElementById('setList');
+  const allowed = session.allowedSets || [];
+  const attempts = session.setAttempts || {};
+  const results = session.setResults || {};
+  const maxAtt = session.maxAttempts || 3;
+
+  list.innerHTML = allowed.map(setNo=>{
+    const used = attempts[setNo] || 0;
+    const r = results[setNo];
+    let tag = `<span class="tag new">নতুন</span>`;
+    let disabled = '';
+    if(r){
+      tag = `<span class="tag ${r.passed?'pass':'fail'}">${r.passed?'✓ PASS':'✗ FAIL'} ${r.score}%</span>`;
+    }
+    if(used >= maxAtt){
+      disabled = 'disabled';
+      tag += ` <span class="tag fail">শেষ</span>`;
+    }
+    return `<div class="set-btn ${disabled}" onclick="startSet('${setNo}')">
+      <span>📄 Set ${setNo} <small style="font-weight:600;color:#8a6f45;">(${used}/${maxAtt} বার)</small></span>
+      ${tag}
+    </div>`;
+  }).join('') || '<p style="font-size:13px;color:#8a6f45;">তোমার জন্য কোনো Set বরাদ্দ করা হয়নি — এডমিনের সাথে যোগাযোগ করো</p>';
+}
+
+async function startSet(setNo){
+  document.getElementById('setError').textContent = '';
+  currentSet = setNo;
+  try{
+    const resp = await apiCall({ action:'getQuestions', id: studentId, setNumber: setNo });
+    if(!resp.ok){
+      document.getElementById('setError').textContent = resp.error || 'প্রশ্ন লোড করা যায়নি';
+      return;
+    }
+    questions = resp.questions || [];
+    answers = new Array(questions.length).fill(null);
+    submitted = false;
+    document.getElementById('setScreen').style.display = 'none';
+    document.getElementById('testWrap').style.display = 'block';
+    document.getElementById('setNoLabel').textContent = setNo;
+    document.getElementById('checkoutBar').style.display = 'block';
+    buildQuestionList();
+    startTimer((resp.examMinutes || 40) * 60);
+  }catch(err){
+    document.getElementById('setError').textContent = '⚠️ সার্ভারে যোগাযোগ করা যাচ্ছে না';
+  }
+}
+
+/* ================== TIMER ================== */
+function startTimer(totalSeconds){
+  secondsLeft = totalSeconds;
+  updateTimerDisplay();
+  clearInterval(timerInterval);
+  timerInterval = setInterval(()=>{
+    secondsLeft--;
+    updateTimerDisplay();
+    if(secondsLeft <= 0){
+      clearInterval(timerInterval);
+      if(!submitted) submitExam(true);
+    }
+  }, 1000);
+}
+function updateTimerDisplay(){
+  const m = Math.max(0, Math.floor(secondsLeft/60));
+  const s = Math.max(0, secondsLeft%60);
+  document.getElementById('timerText').textContent = String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  document.getElementById('timerBox').classList.toggle('low', secondsLeft <= 300);
+}
+
+/* ================== QUESTIONS UI ================== */
+function buildQuestionList(){
+  const wrap = document.getElementById('qList');
+  wrap.innerHTML = questions.map((q,qi)=>`
+    <div class="qcard">
+      <div class="qbubble">${String(q.num).padStart(2,'0')}</div>
+      <div class="qtop"><span class="qcat">${q.lesson ? 'LESSON '+q.lesson : 'CIVIL'}</span></div>
+      ${q.image ? `<div class="photo-evid"><img src="${q.image}"><div class="tag">📷 PHOTO EVIDENCE</div></div>` : ''}
+      <div class="qtext">${parseFurigana(q.text)}</div>
+      <div class="opts">
+        ${q.options.map((o,oi)=>`
+          <div class="opt" id="opt-${qi}-${oi}" onclick="selectOpt(${qi},${oi})">
+            <div class="badge">${BADGE[oi]}</div>
+            <div>${parseFurigana(o)}</div>
+          </div>`).join('')}
+      </div>
+    </div>
+  `).join('');
+  updateProgress();
+}
+
+function selectOpt(qi, oi){
+  if(submitted) return;
+  answers[qi] = oi;
+  questions[qi].options.forEach((o,i)=>{
+    document.getElementById('opt-'+qi+'-'+i).classList.toggle('selected', i===oi);
+  });
+  updateProgress();
+}
+
+function updateProgress(){
+  const answered = answers.filter(a=>a!==null).length;
+  document.getElementById('progFill').style.width = Math.round((answered/questions.length)*100)+'%';
+  document.getElementById('progLabel').textContent = answered+'/'+questions.length;
+}
+
+/* ================== SUBMIT ================== */
+async function submitExam(auto){
+  if(submitted) return;
+  if(!auto){
+    const answered = answers.filter(a=>a!==null).length;
+    if(answered < questions.length){
+      if(!confirm(`তুমি ${questions.length - answered}টা প্রশ্নের উত্তর দাওনি। তবুও জমা দিতে চাও?`)) return;
+    }
+  }
+  submitted = true;
+  clearInterval(timerInterval);
+  document.getElementById('checkoutBar').style.display = 'none';
+
+  let correct = 0;
+  questions.forEach((q,qi)=>{
+    const correctIdx = ANS_MAP[String(q.answer).trim().toUpperCase()];
+    if(answers[qi] === correctIdx) correct++;
+  });
+  const scorePct = Math.round((correct/questions.length)*100);
+
+  const wrap = document.getElementById('qList');
+  wrap.insertAdjacentHTML('afterend', `<div class="loading">ফলাফল জমা হচ্ছে...</div>`);
+
+  try{
+    const resp = await apiCall({
+      action:'submitResult',
+      id: studentId,
+      setNumber: currentSet,
+      score: scorePct,
+      total: 100,
+      answersJson: JSON.stringify(answers)
+    });
+    showResult(resp, correct);
+  }catch(err){
+    document.querySelector('.loading').textContent = '⚠️ ফলাফল জমা করা যায়নি, ইন্টারনেট চেক করো এবং আবার চেষ্টা করো';
+  }
+}
+
+function showResult(resp, correct){
+  document.querySelector('.loading')?.remove();
+  const passed = resp.passed;
+  const scorePct = resp.displayPct !== undefined ? resp.displayPct : Math.round((correct/questions.length)*100);
+  const tally = document.createElement('div');
+  tally.className = 'tally-card';
+  tally.innerHTML = `
+    <div class="tally-label">FINAL TALLY</div>
+    <div class="tally-score">${scorePct}/100</div>
+    <div class="tally-pill ${passed?'pass':'fail'}">${passed?'✓ PASS':'✗ FAIL'}</div>
+    <div class="tally-note">📚 ${correct}/${questions.length} প্রশ্ন সঠিক — পাস মার্ক ৬৫%${passed?', খুব ভালো করেছ!':', ভুল প্রশ্নগুলো আবার পড়ো।'}</div>
+    ${resp.canRetake ? `<button class="tally-btn" onclick="location.reload()">🔙 আবার দাও (${resp.attemptsLeft} বার বাকি)</button>` : `<div class="tally-note" style="margin-top:8px;">এই Set-এর সর্বোচ্চ চেষ্টা শেষ হয়ে গেছে</div>`}
+  `;
+  document.getElementById('qList').after(tally);
+
+  const foot = document.createElement('div');
+  foot.className = 'tally-foot';
+  foot.innerHTML = '📲 JFT & SSW SKILLS MOCK TEST · WhatsApp 01410 530650';
+  tally.after(foot);
+
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
+</body>
+</html>
