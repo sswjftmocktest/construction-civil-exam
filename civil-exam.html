@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -14,32 +14,47 @@
     --purple:#7a4fd1;
   }
   *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;font-family:'Segoe UI','Hind Siliguri',Arial,sans-serif;background:var(--cream);-webkit-user-select:none;user-select:none;}
+  html,body{margin:0;padding:0;font-family:'Segoe UI','Hind Siliguri','Noto Sans JP','Hiragino Sans','Yu Gothic',Arial,sans-serif;background:var(--cream);-webkit-user-select:none;user-select:none;}
   body{-webkit-touch-callout:none;}
 
-  .screen{min-height:100vh;background:linear-gradient(160deg,var(--brown-dk),var(--brown-dk2));display:flex;align-items:center;justify-content:center;padding:30px 20px;}
+  .screen{min-height:100vh;background:linear-gradient(160deg,var(--brown-dk),var(--brown-dk2));display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 20px;}
   .card{background:var(--cream2);border:2px solid var(--orange);border-radius:18px;padding:32px 26px;max-width:400px;width:100%;text-align:center;}
   .emoji{font-size:34px;margin-bottom:8px;}
   .card h1{margin:0 0 6px;color:var(--brown-dk);font-size:19px;letter-spacing:.5px;}
   .sub{font-size:12px;color:var(--orange-deep);font-weight:800;letter-spacing:1px;margin:0 0 22px;text-transform:uppercase;}
   .grid{display:flex;flex-direction:column;gap:14px;text-align:left;margin-bottom:18px;}
   .grid label{font-size:13px;font-weight:700;color:#3a2410;display:flex;flex-direction:column;gap:5px;}
-  .grid input, .grid select{font-size:14px;padding:12px 14px;border-radius:10px;border:1.5px solid #d8c9a3;font-family:inherit;background:#fff;}
+  .grid input, .grid select{font-size:14px;padding:12px 14px;border-radius:10px;border:1.5px solid #d8c9a3;font-family:inherit;background:#fff;color:#3a2410;}
   .dob-row{display:flex;gap:8px;}
   .dob-row select{flex:1;min-width:0;}
-  .btn{width:100%;background:var(--brown-dk);color:var(--orange);border:2px solid var(--orange);border-radius:12px;padding:13px;font-size:15px;font-weight:800;cursor:pointer;}
+  .btn{width:100%;background:var(--brown-dk);color:var(--orange);border:2px solid var(--orange);border-radius:12px;padding:13px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;}
   .btn:disabled{opacity:.5;}
+  .btn-light{width:100%;background:#fff;color:var(--brown-dk);border:2px solid var(--brown-dk);border-radius:12px;padding:13px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;}
   .msg-err{font-size:12px;color:var(--red);font-weight:700;min-height:16px;margin:6px 0 4px;}
   .foot{margin-top:18px;padding-top:14px;border-top:1px dashed #d8c9a3;font-size:12px;color:#6b5a3f;}
   .foot b{color:var(--green);}
 
-  .set-btn{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1.5px solid #ecdcb8;border-radius:12px;padding:14px 16px;margin-bottom:10px;font-weight:700;color:#2a1b0c;cursor:pointer;text-align:left;}
-  .set-btn .tag{font-size:11px;font-weight:800;padding:3px 10px;border-radius:10px;}
-  .set-btn .tag.pass{background:var(--green-bg);color:var(--green);}
-  .set-btn .tag.fail{background:var(--red-bg);color:var(--red);}
-  .set-btn .tag.new{background:#eadfc4;color:#6b5a3f;}
-  .set-btn.disabled{opacity:.45;pointer-events:none;}
-  .link-btn{background:none;border:none;color:var(--orange-deep);font-size:12px;font-weight:700;text-decoration:underline;cursor:pointer;margin-top:10px;}
+  .lang-box{background:#fff;border:2px solid var(--orange);border-radius:14px;padding:12px 14px;max-width:400px;width:100%;margin-bottom:14px;text-align:left;}
+  .lang-label{font-size:13px;font-weight:800;color:var(--brown-dk);margin-bottom:6px;}
+  .lang-select{width:100%;font-size:15px;font-weight:700;padding:11px 12px;border-radius:10px;border:1.5px solid #d8c9a3;font-family:inherit;background:#fff;color:#3a2410;}
+
+  .list-name{font-size:15px;font-weight:800;color:#3a2410;margin:2px 0 4px;}
+  .list-usage{font-size:12px;color:#8a6f45;margin-bottom:4px;}
+  .list-pick{font-size:13px;font-weight:700;color:var(--orange-deep);margin-bottom:14px;line-height:1.6;}
+  .set-list{display:flex;flex-direction:column;gap:10px;text-align:left;}
+  .set-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1.5px solid #ecdcb8;border-radius:12px;padding:12px 14px;}
+  .set-row.full{opacity:.6;}
+  .set-name{font-size:15px;font-weight:800;color:#3a2410;}
+  .set-meta{font-size:12px;color:#8a6f45;margin-top:2px;}
+  .set-meta .ok{color:var(--green);font-weight:800;}
+  .set-meta .no{color:var(--red);font-weight:800;}
+  .set-btn{background:var(--brown-dk);color:var(--orange);border:2px solid var(--orange);border-radius:10px;padding:8px 14px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;font-family:inherit;}
+  .set-full{font-size:12px;color:#8a6f45;font-weight:700;white-space:nowrap;}
+  .conf-title{font-size:24px;font-weight:900;color:var(--brown-dk);margin:6px 0 2px;}
+  .conf-att{font-size:13px;color:#8a6f45;margin-bottom:4px;font-weight:700;}
+  .conf-time{font-size:13px;color:#8a6f45;margin-bottom:12px;}
+  .conf-note{font-size:13px;color:#3a2410;line-height:1.7;margin-bottom:18px;}
+  .conf-btns{display:flex;gap:10px;}
 
   .countdown-num{font-size:100px;font-weight:900;color:var(--orange);line-height:1;margin:20px 0;}
   .countdown-label{font-size:14px;color:#3a2410;font-weight:700;letter-spacing:1px;}
@@ -58,7 +73,7 @@
   .progress-fill{height:100%;background:var(--orange);width:0%;transition:.3s;}
   .progress-label{font-size:13px;font-weight:800;color:#3a2410;white-space:nowrap;}
 
-  .qcard{background:var(--cream2);border:1px solid #ecdcb8;border-left:4px solid var(--orange);border-radius:14px;padding:20px 16px 18px;margin:34px 16px 16px;position:relative;}
+  .qcard{background:var(--cream2);border:1px solid #ecdcb8;border-left:4px solid var(--orange);border-radius:14px;padding:20px 16px 18px;margin:34px 16px 16px;position:relative;direction:ltr;text-align:left;}
   .qbubble{position:absolute;top:-18px;left:10px;background:var(--brown-dk);color:#fff;font-weight:800;font-size:13px;width:36px;height:34px;border-radius:50% 50% 50% 6px;display:flex;align-items:center;justify-content:center;}
   .qtext{color:#2a1b0c;font-size:16px;font-weight:600;line-height:1.9;margin-bottom:14px;}
   ruby{ruby-align:center;} rt{font-size:10px;color:#8a6f45;font-weight:600;}
@@ -78,16 +93,16 @@
   .feedback-box{display:flex;align-items:flex-start;gap:8px;background:var(--red-bg);border:1.5px solid var(--red);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--red);font-weight:700;margin-top:6px;line-height:1.6;}
 
   .checkout-bar{position:fixed;left:0;right:0;bottom:0;padding:14px 16px;background:linear-gradient(0deg,var(--cream) 70%,transparent);}
-  .checkout-btn{max-width:488px;margin:0 auto;display:block;width:100%;background:var(--brown-dk);color:var(--orange);border:2px solid var(--orange);border-radius:12px;padding:15px;font-size:15px;font-weight:800;cursor:pointer;}
+  .checkout-btn{max-width:488px;margin:0 auto;display:block;width:100%;background:var(--brown-dk);color:var(--orange);border:2px solid var(--orange);border-radius:12px;padding:15px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;}
 
-  .loading{text-align:center;color:var(--orange);font-weight:700;padding:40px 20px;}
+  .loading{text-align:center;color:var(--orange-deep);font-weight:700;padding:40px 20px;}
 
   .report{max-width:480px;margin:0 auto;padding:20px 16px 40px;}
   .rep-card{background:var(--cream2);border:1px solid #ecdcb8;border-radius:16px;padding:20px;margin-bottom:16px;}
   .rep-h{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--brown-dk);font-size:14.5px;margin-bottom:14px;}
-  .rep-row{display:flex;justify-content:space-between;font-size:13.5px;padding:6px 0;border-bottom:1px dashed #e6d8b8;color:#3a2410;}
+  .rep-row{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:6px 0;border-bottom:1px dashed #e6d8b8;color:#3a2410;}
   .rep-row span:first-child{color:#8a6f45;font-weight:700;}
-  .rep-row span:last-child{font-weight:700;}
+  .rep-row span:last-child{font-weight:700;text-align:right;}
   .rep-row:last-child{border-bottom:none;}
 
   .score-wrap{text-align:center;}
@@ -97,23 +112,23 @@
   .result-tag.pass{background:var(--green-bg);color:var(--green);}
   .result-tag.fail{background:var(--red-bg);color:var(--red);}
   .gauge-wrap{margin:14px 0 4px;}
-  .gauge-track{position:relative;height:12px;border-radius:8px;background:linear-gradient(90deg,#e5323a,#f0a030,#1fa24a);}
+  .gauge-track{position:relative;height:12px;border-radius:8px;background:linear-gradient(90deg,#e5323a,#f0a030,#1fa24a);direction:ltr;}
   .gauge-pin{position:absolute;top:-6px;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--brown-dk);transform:translateX(-50%);}
-  .gauge-scale{display:flex;justify-content:space-between;font-size:11px;color:#8a6f45;margin-top:6px;}
+  .gauge-scale{display:flex;justify-content:space-between;font-size:11px;color:#8a6f45;margin-top:6px;direction:ltr;}
   .gauge-pass-lbl{text-align:center;font-size:12px;color:#8a6f45;margin-top:4px;}
 
-  .section-bar-track{height:8px;background:#eadfc4;border-radius:6px;overflow:hidden;margin:8px 0 4px;}
+  .section-bar-track{height:8px;background:#eadfc4;border-radius:6px;overflow:hidden;margin:8px 0 4px;direction:ltr;}
   .section-bar-fill{height:100%;background:var(--orange);}
   .section-pct{text-align:center;font-weight:800;color:var(--brown-dk);font-size:15px;margin-top:6px;}
 
   .comment-text{font-size:13.5px;color:#3a2410;line-height:1.8;}
   .disclaimer{font-size:11.5px;color:var(--red);margin-top:10px;}
 
-  .retry-btn{width:100%;background:var(--brown-dk);color:var(--orange);border:2px solid var(--orange);border-radius:12px;padding:14px;font-size:14.5px;font-weight:800;cursor:pointer;margin-top:6px;}
+  .retry-btn{width:100%;background:var(--brown-dk);color:var(--orange);border:2px solid var(--orange);border-radius:12px;padding:14px;font-size:14.5px;font-weight:800;cursor:pointer;margin-top:6px;font-family:inherit;}
   .tally-foot{text-align:center;color:#8a6f45;font-size:11px;padding:16px;line-height:1.7;}
 
   .review-item{background:#fff;border:1px solid #ecdcb8;border-radius:10px;padding:12px 14px;margin-bottom:10px;font-size:13.5px;}
-  .review-item .rq{font-weight:700;color:var(--brown-dk);margin-bottom:6px;}
+  .review-item .rq{font-weight:700;color:var(--brown-dk);margin-bottom:6px;direction:ltr;text-align:left;}
   .review-item .ra{color:var(--red);margin-bottom:2px;}
   .review-item .rc{color:var(--green);}
 
@@ -127,83 +142,112 @@
 
 <div class="wm-layer"></div>
 
-<!-- LOGIN SCREEN -->
+<!-- 1. LOGIN -->
 <div class="screen" id="loginScreen">
+  <div class="lang-box">
+    <div class="lang-label">🌐 Language</div>
+    <select class="lang-select" onchange="setLang(this.value)"></select>
+  </div>
   <div class="card">
     <div class="emoji">🏗️🚧</div>
     <h1>🏗️CONSTRUCTION 🚧 CIVIL</h1>
-    <p class="sub">SSW Mock Test — Login</p>
+    <p class="sub">SSW Mock Test</p>
     <form id="loginForm" onsubmit="doLogin(event)">
       <div class="grid">
-        <label>Student ID<input type="text" id="loginId" placeholder="আইডি লিখুন" required></label>
-        <label>Password<input type="text" id="loginPass" placeholder="পাসওয়ার্ড লিখুন" required></label>
+        <label><span data-i18n="studentId">Student ID</span><input type="text" id="loginId" data-i18n-ph="loginIdPh" required></label>
+        <label><span data-i18n="password">Password</span><input type="text" id="loginPass" data-i18n-ph="loginPassPh" required></label>
       </div>
       <div class="msg-err" id="loginError"></div>
-      <button type="submit" class="btn" id="loginBtn">🔒 প্রবেশ করুন</button>
+      <button type="submit" class="btn" id="loginBtn" data-i18n="loginBtn">🔒 Log in</button>
     </form>
     <div class="foot">📲 WhatsApp: <b>01410 530650</b><br>JFT & SSW SKILLS MOCK TEST</div>
   </div>
 </div>
 
-<!-- CANDIDATE INFO SCREEN -->
+<!-- 2. CANDIDATE INFO -->
 <div class="screen" id="candScreen" style="display:none;">
+  <div class="lang-box">
+    <div class="lang-label">🌐 Language</div>
+    <select class="lang-select" onchange="setLang(this.value)"></select>
+  </div>
   <div class="card">
     <div class="emoji">🧾</div>
-    <h1>প্রার্থীর তথ্য</h1>
+    <h1 data-i18n="candTitle">Candidate information</h1>
     <p class="sub">Candidate Information</p>
     <form id="candForm" onsubmit="saveCandidateInfo(event)">
       <div class="grid">
-        <label>প্রার্থীর নাম<input type="text" id="candName" placeholder="নাম লিখুন" required></label>
-        <label>জন্ম তারিখ
+        <label><span data-i18n="candName">Candidate name</span><input type="text" id="candName" data-i18n-ph="candNamePh" required></label>
+        <label><span data-i18n="dob">Date of birth</span>
           <div class="dob-row">
             <select id="dobDay" required></select>
             <select id="dobMonth" required></select>
             <select id="dobYear" required></select>
           </div>
         </label>
-        <label>Exam Date<input type="date" id="examDate" required></label>
-        <label>Country
-          <select id="candCountry">
-            <option>Bangladesh</option><option>Nepal</option><option>India</option>
-            <option>Myanmar</option><option>Sri Lanka</option><option>Pakistan</option>
-            <option>Indonesia</option><option>Philippines</option><option>Vietnam</option>
-            <option>Other</option>
-          </select>
+        <label><span data-i18n="examDate">Exam date</span><input type="date" id="examDate" required></label>
+        <label><span data-i18n="country">Country</span>
+          <select id="candCountry"></select>
         </label>
       </div>
-      <button type="submit" class="btn">▶ পরবর্তী ধাপ</button>
+      <button type="submit" class="btn" data-i18n="continueBtn">▶ Continue</button>
     </form>
   </div>
 </div>
 
-<!-- SET SELECT SCREEN -->
+<!-- 3. SET LIST -->
 <div class="screen" id="setScreen" style="display:none;">
+  <div class="lang-box">
+    <div class="lang-label">🌐 Language</div>
+    <select class="lang-select" onchange="setLang(this.value)"></select>
+  </div>
   <div class="card" style="max-width:420px;">
-    <div class="emoji">🗂️</div>
-    <h1 id="welcomeName">স্বাগতম</h1>
-    <p class="sub">তোমার Set বেছে নাও</p>
-    <div id="setList" style="text-align:left;"></div>
-    <div class="msg-err" id="setError"></div>
-    <div class="foot">প্রতি Set-এ সর্বোচ্চ <b id="maxAttemptsLbl">৩</b> বার পরীক্ষা দেওয়া যাবে</div>
-    <button class="link-btn" onclick="logout()">🔁 অন্য আইডি দিয়ে লগইন করো</button>
+    <div class="emoji">🏗️🚧</div>
+    <h1>🏗️CONSTRUCTION 🚧 CIVIL</h1>
+    <div class="list-name" id="listName"></div>
+    <div class="list-usage" id="listUsage"></div>
+    <div class="list-pick" id="listPick"></div>
+    <div class="set-list" id="setList"></div>
+    <div class="foot">
+      📲 WhatsApp: <b>01410 530650</b>
+      <button type="button" class="btn-light" style="margin-top:14px;" onclick="logout()" data-i18n="logout">🚪 Log out</button>
+    </div>
   </div>
 </div>
 
-<!-- COUNTDOWN SCREEN -->
+<!-- 4. CONFIRM -->
+<div class="screen" id="confirmScreen" style="display:none;">
+  <div class="lang-box">
+    <div class="lang-label">🌐 Language</div>
+    <select class="lang-select" onchange="setLang(this.value)"></select>
+  </div>
+  <div class="card">
+    <div class="emoji">🏗️</div>
+    <div class="conf-title" id="confTitle"></div>
+    <div class="conf-att" id="confAtt"></div>
+    <div class="conf-time" id="confTime"></div>
+    <div class="conf-note" id="confNote"></div>
+    <div class="conf-btns">
+      <button type="button" class="btn-light" onclick="showScreen('setScreen')" data-i18n="back">🔙 Back</button>
+      <button type="button" class="btn" id="goBtn" onclick="confirmStart()" data-i18n="start">▶ Start</button>
+    </div>
+  </div>
+</div>
+
+<!-- 5. COUNTDOWN -->
 <div class="screen" id="countdownScreen" style="display:none;">
   <div class="card">
-    <div class="countdown-label">⏳ পরীক্ষা শুরু হচ্ছে...</div>
+    <div class="countdown-label" data-i18n="cdTitle">🎯 The exam is about to start...</div>
     <div class="countdown-num" id="countdownNum">10</div>
-    <div class="countdown-sub" id="countdownSub">প্রশ্ন লোড হচ্ছে...</div>
+    <div class="countdown-sub" id="countdownSub">...</div>
   </div>
 </div>
 
-<!-- TEST SCREEN -->
+<!-- 6. EXAM -->
 <div class="test-wrap" id="testWrap">
   <div class="tp-header">
     <div class="field-record">FIELD RECORD · LIVE EXAM</div>
     <div class="tp-title">🏗️ Construction Civil — Set <span id="setNoLabel"></span></div>
-    <div class="tp-sub">🏆 TOTAL: 100 MARKS · ✅ PASS MARK: 65%</div>
+    <div class="tp-sub" data-i18n="tpSub">🏆 TOTAL: 100 MARKS · ✅ PASS MARK: 65%</div>
     <div class="timer" id="timerBox">⏱️ <span id="timerText">40:00</span></div>
   </div>
 
@@ -212,14 +256,14 @@
     <div class="progress-label" id="progLabel">0/0</div>
   </div>
 
-  <div id="qList"><div class="loading">প্রশ্ন লোড হচ্ছে...</div></div>
+  <div id="qList"></div>
 
   <div class="checkout-bar" id="checkoutBar" style="display:none;">
-    <button class="checkout-btn" onclick="submitExam()">🏁 Finish ▶ ফলাফল</button>
+    <button class="checkout-btn" onclick="submitExam()" data-i18n="finishBtn">🏁 Finish ▶ Result</button>
   </div>
 </div>
 
-<!-- RESULT REPORT SCREEN -->
+<!-- 7. REPORT -->
 <div class="report" id="reportWrap" style="display:none;"></div>
 
 <script>
@@ -228,8 +272,8 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzcvoG1WGkwMSXGjUtl
 const ANS_MAP = {A:0,B:1,C:2,D:3};
 const BADGE = ['A','B','C','D'];
 const OPT_ICONS = ['🔧','⚙️','🧰','🔩'];
-const PASS_MARK_ACTUAL = 70;   // আসল হিসাব ৭০%-এ
-const PASS_MARK_DISPLAY = 65;  // স্ক্রিনে শুধু ৬৫% দেখানো হবে
+const PASS_MARK_ACTUAL = 70;
+const PASS_MARK_DISPLAY = 65;
 
 function getBrowserToken(){
   let t = localStorage.getItem('civil_browser_token');
@@ -250,7 +294,6 @@ function parseFurigana(t){
   return String(t).replace(/([^\[\]]+)\[([^\[\]]+)\]/g, '<ruby>$1<rt>$2</rt></ruby>');
 }
 
-/* ছবি ফিক্স: Google Drive লিংক (যেকোনো ফরম্যাট) সরাসরি দেখানো যায় এমন লিংকে বদলায় */
 function driveImageUrl(url){
   if(!url) return '';
   let id = '';
@@ -263,40 +306,438 @@ function driveImageUrl(url){
   return id ? `https://lh3.googleusercontent.com/d/${id}` : url;
 }
 
-/* ================== DOB DROPDOWNS ================== */
+/* ================== LANGUAGES ================== */
+const LANG_LIST = [
+  ['en','🇬🇧','English'],
+  ['bn','🇧🇩','বাংলা'],
+  ['ne','🇳🇵','नेपाली'],
+  ['hi','🇮🇳','हिन्दी'],
+  ['ur','🇵🇰','اردو'],
+  ['si','🇱🇰','සිංහල'],
+  ['fil','🇵🇭','Filipino'],
+  ['vi','🇻🇳','Tiếng Việt'],
+  ['id','🇮🇩','Bahasa Indonesia'],
+  ['my','🇲🇲','မြန်မာ'],
+  ['km','🇰🇭','ខ្មែរ'],
+  ['th','🇹🇭','ไทย'],
+  ['mn','🇲🇳','Монгол'],
+  ['uz','🇺🇿','Oʻzbekcha'],
+  ['ky','🇰🇬','Кыргызча'],
+  ['lo','🇱🇦','ລາວ'],
+  ['ms','🇲🇾','Bahasa Melayu'],
+  ['tg','🇹🇯','Тоҷикӣ'],
+  ['ja','🇯🇵','日本語']
+];
+
+const EN = {
+  studentId:'Student ID', loginIdPh:'Enter your ID',
+  password:'Password', loginPassPh:'Enter your password',
+  loginBtn:'🔒 Log in', loggingIn:'🔒 Logging in...',
+  logout:'🚪 Log out',
+  serverErr:'❌ Server error. Please try again',
+  loginFailed:'Login failed',
+  candTitle:'Candidate information', candName:'Candidate name', candNamePh:'Enter your name',
+  dob:'Date of birth', examDate:'Exam date', country:'Country',
+  continueBtn:'▶ Continue',
+  dayLbl:'Day', monthLbl:'Month', yearLbl:'Year',
+  cdTitle:'🎯 The exam is about to start...',
+  cdLoading:'Loading questions...', cdReady:'Get ready...', cdPrep:'Preparing...',
+  loadFail:'Could not load the questions. Please try again.',
+  tpSub:'🏆 TOTAL: 100 MARKS · ✅ PASS MARK: 65%',
+  finishBtn:'🏁 Finish ▶ Result',
+  photoAlt:'Question photo',
+  confirmUnanswered:'You have {n} unanswered question(s). Submit anyway?',
+  yourAns:'Your answer', correctAns:'Correct', correctAns2:'Correct answer', noAnswer:'Not answered',
+  repCand:'🧑 Candidate information',
+  regNo:'Registration No.', repName:'Candidate name', repCountry:'Country',
+  repDob:'Date of birth', repExamDate:'Exam date', repSet:'Set number', repAttempt:'Attempt',
+  repType:'Test type', repMode:'Test mode', repModeVal:'CBT (Computer Based Test)',
+  overall:'📊 Overall result', pass:'✓ PASS', fail:'✗ FAILED', passScore:'Passing score',
+  perf:'📈 Performance', correctCount:'({c}/{n} correct)',
+  aboutPerf:'⭐ About your performance',
+  passComment:'Your score is above the pass mark. Well done! Keep practicing.',
+  failComment:'Your score has not reached the pass mark yet. Review the questions you missed and try again.',
+  disclaimer:'* This is a mock test result, not an official JFT/SSW certificate.',
+  reviewTitle:'📝 Review of wrong answers',
+  doneNote:'✅ You have used all your attempts.<br>Contact us on WhatsApp for more.',
+  set:'Set', attempt:'Attempt {a}/{m}',
+  start:'▶ Start', retry:'▶ Retry', full:'Full', back:'🔙 Back',
+  pick:'Choose any set you want to take', usage:'Attempts used: {u} of {t}',
+  backToList:'🔙 Back to set list',
+  welcome:'Welcome, {n}',
+  noSets:'No sets are assigned to you. Please contact the admin.',
+  submitting:'Submitting your result...',
+  examTime:'Exam time: {m} minutes',
+  confirmNote:'Press Start to begin the exam.',
+  smWrong:'Wrong password. Attempts left: {n}',
+  smLocked:'This ID is locked. Please contact the admin',
+  smExpired:'This ID has expired',
+  smDevice:'This ID is being used on another device',
+  smFull:'You have finished all attempts for this set',
+  smNotYours:'This set is not assigned to you',
+  smNotFound:'Student ID not found'
+};
+
+const BN = {
+  studentId:'Student ID', loginIdPh:'আইডি লিখুন',
+  password:'Password', loginPassPh:'পাসওয়ার্ড লিখুন',
+  loginBtn:'🔒 প্রবেশ করুন', loggingIn:'🔒 লগইন হচ্ছে...',
+  logout:'🚪 লগআউট',
+  serverErr:'❌ সার্ভারে সমস্যা হয়েছে, আবার চেষ্টা করুন',
+  loginFailed:'লগইন ব্যর্থ হয়েছে',
+  candTitle:'প্রার্থীর তথ্য', candName:'প্রার্থীর নাম', candNamePh:'নাম লিখুন',
+  dob:'জন্ম তারিখ', examDate:'Exam Date', country:'Country',
+  continueBtn:'▶ এগিয়ে যাও',
+  dayLbl:'দিন', monthLbl:'মাস', yearLbl:'বছর',
+  cdTitle:'🎯 পরীক্ষা শুরু হচ্ছে...',
+  cdLoading:'প্রশ্ন লোড হচ্ছে...', cdReady:'প্রস্তুত হও...', cdPrep:'প্রস্তুত করা হচ্ছে...',
+  loadFail:'প্রশ্ন লোড করা যায়নি, আবার চেষ্টা করো।',
+  tpSub:'🏆 TOTAL: 100 MARKS · ✅ PASS MARK: 65%',
+  finishBtn:'🏁 Finish ▶ ফলাফল',
+  photoAlt:'প্রশ্নের ছবি',
+  confirmUnanswered:'তুমি {n}টা প্রশ্নের উত্তর দাওনি। তবুও জমা দিতে চাও?',
+  yourAns:'তোমার উত্তর', correctAns:'সঠিক', correctAns2:'সঠিক উত্তর', noAnswer:'উত্তর দাওনি',
+  repCand:'🧑 Candidate Information',
+  regNo:'Registration No.', repName:'Candidate Name', repCountry:'Country',
+  repDob:'Date of Birth', repExamDate:'Exam Date', repSet:'Set Number', repAttempt:'চেষ্টা',
+  repType:'Test Type', repMode:'Test Mode', repModeVal:'CBT (Computer Based Test)',
+  overall:'📊 Overall Result', pass:'✓ PASS', fail:'✗ FAILED', passScore:'Passing Score',
+  perf:'📈 Performance', correctCount:'({c}/{n} সঠিক)',
+  aboutPerf:'⭐ About Your Performance',
+  passComment:'তোমার স্কোর পাস মার্কের উপরে — খুব ভালো করেছ! এভাবে চর্চা চালিয়ে যাও।',
+  failComment:'তোমার স্কোর এখনো পাস মার্কে পৌঁছায়নি। ভুল হওয়া প্রশ্নগুলো আবার পড়ো এবং আবার চেষ্টা করো।',
+  disclaimer:'* এটা একটা mock test result। এটা official JFT/SSW certificate না।',
+  reviewTitle:'📝 ভুল হওয়া প্রশ্নের রিভিউ',
+  doneNote:'✅ তোমার সব চেষ্টা শেষ হয়েছে।<br>আরও চেষ্টার জন্য WhatsApp-এ যোগাযোগ করো।',
+  set:'সেট', attempt:'চেষ্টা {a}/{m}',
+  start:'▶ শুরু করো', retry:'▶ আবার দাও', full:'শেষ', back:'🔙 ফিরে যাও',
+  pick:'যে সেটে পরীক্ষা দিতে চাও সেটা বেছে নাও', usage:'ব্যবহৃত চেষ্টা: {u} / {t}',
+  backToList:'🔙 সেটের তালিকায় ফিরে যাও',
+  welcome:'স্বাগতম, {n}',
+  noSets:'তোমার জন্য কোনো Set বরাদ্দ করা হয়নি — এডমিনের সাথে যোগাযোগ করো',
+  submitting:'ফলাফল জমা হচ্ছে...',
+  examTime:'পরীক্ষার সময়: {m} মিনিট',
+  confirmNote:'পরীক্ষা শুরু করতে Start চাপো।'
+};
+
+const JA = {
+  studentId:'受験者ID', loginIdPh:'IDを入力してください',
+  password:'パスワード', loginPassPh:'パスワードを入力してください',
+  loginBtn:'🔒 ログイン', loggingIn:'🔒 ログイン中...',
+  logout:'🚪 ログアウト',
+  serverErr:'❌ サーバーエラーが発生しました。もう一度お試しください',
+  loginFailed:'ログインに失敗しました',
+  candTitle:'受験者情報', candName:'受験者名', candNamePh:'名前を入力してください',
+  dob:'生年月日', examDate:'試験日', country:'国',
+  continueBtn:'▶ 次へ',
+  dayLbl:'日', monthLbl:'月', yearLbl:'年',
+  cdTitle:'🎯 まもなく試験が始まります...',
+  cdLoading:'問題を読み込み中...', cdReady:'準備しましょう...', cdPrep:'準備中...',
+  loadFail:'問題の読み込みに失敗しました。もう一度お試しください。',
+  tpSub:'🏆 満点：100点 · ✅ 合格：65%',
+  finishBtn:'🏁 終了 ▶ 結果を見る',
+  photoAlt:'問題の写真',
+  confirmUnanswered:'未回答の問題が{n}問あります。それでも提出しますか？',
+  yourAns:'あなたの答え', correctAns:'正解', correctAns2:'正解', noAnswer:'未回答',
+  repCand:'🧑 受験者情報',
+  regNo:'受験番号', repName:'受験者名', repCountry:'国',
+  repDob:'生年月日', repExamDate:'試験日', repSet:'セット番号', repAttempt:'受験回数',
+  repType:'試験種別', repMode:'試験方式', repModeVal:'CBT（コンピューター試験）',
+  overall:'📊 総合結果', pass:'✓ 合格', fail:'✗ 不合格', passScore:'合格基準',
+  perf:'📈 成績', correctCount:'（{c}/{n} 正解）',
+  aboutPerf:'⭐ 総評',
+  passComment:'合格点を超えています。素晴らしい成績です！この調子で練習を続けましょう。',
+  failComment:'まだ合格点に届いていません。間違えた問題をもう一度確認して、再挑戦しましょう。',
+  disclaimer:'※ これは模擬試験の結果です。公式のJFT/SSW証明書ではありません。',
+  reviewTitle:'📝 間違えた問題の復習',
+  doneNote:'✅ すべての受験回数を使い切りました。<br>追加についてはWhatsAppでご連絡ください。',
+  set:'セット', attempt:'{a}/{m}回目',
+  start:'▶ 開始', retry:'▶ 再挑戦', full:'終了', back:'🔙 戻る',
+  pick:'受験したいセットを選んでください', usage:'使用済み受験回数：{u} / {t}',
+  backToList:'🔙 セット一覧に戻る',
+  welcome:'ようこそ、{n}さん',
+  noSets:'割り当てられたセットがありません。管理者にご連絡ください。',
+  submitting:'結果を送信中...',
+  examTime:'試験時間：{m}分',
+  confirmNote:'開始を押すと試験が始まります。',
+  smWrong:'パスワードが正しくありません。残り回数：{n}',
+  smLocked:'このIDはロックされています。管理者にご連絡ください',
+  smExpired:'このIDの有効期限が切れています',
+  smDevice:'このIDは別の端末で使用されています',
+  smFull:'このセットの受験回数を使い切りました',
+  smNotYours:'このセットは割り当てられていません',
+  smNotFound:'受験者IDが見つかりません'
+};
+
+const KEYS = ['studentId','password','loginIdPh','loginPassPh','loginBtn','loggingIn','candTitle','candName','candNamePh','dob','examDate','country','startExam','dayLbl','monthLbl','yearLbl','cdTitle','finishBtn','overall','pass','fail','yourAns','correctAns','nextSet','serverErr'];
+const PRE = {loginBtn:'🔒 ',loggingIn:'🔒 ',startExam:'▶ ',cdTitle:'🎯 ',finishBtn:'🏁 ',overall:'📊 ',pass:'✓ ',fail:'✗ ',nextSet:'▶ ',serverErr:'❌ '};
+const POST = {loggingIn:'...'};
+function mk(arr){
+  const d = {};
+  KEYS.forEach((k,i)=>{ d[k] = (PRE[k]||'') + arr[i] + (POST[k]||''); });
+  d.correctAns2 = d.correctAns;
+  d.continueBtn = d.startExam;
+  delete d.startExam;
+  delete d.nextSet;
+  return d;
+}
+
+const KEYS2 = ['set','attempt','best','start','retry','full','back','pick','usage','backToList','confirmNote'];
+const PRE2 = {start:'▶ ',retry:'▶ ',back:'🔙 ',backToList:'🔙 '};
+function mk2(arr){
+  const d = {};
+  KEYS2.forEach((k,i)=>{ d[k] = (PRE2[k]||'') + arr[i]; });
+  return d;
+}
+
+const DICT = {
+  en: EN, bn: BN, ja: JA,
+  ne: mk(['विद्यार्थी आईडी','पासवर्ड','आईडी लेख्नुहोस्','पासवर्ड लेख्नुहोस्','लगइन गर्नुहोस्','लगइन हुँदैछ','परीक्षार्थीको जानकारी','परीक्षार्थीको नाम','नाम लेख्नुहोस्','जन्म मिति','परीक्षा मिति','देश','अगाडि बढ्नुहोस्','गते','महिना','साल','परीक्षा सुरु हुँदैछ...','सकियो ▶ नतिजा','कुल नतिजा','उत्तीर्ण','अनुत्तीर्ण','तपाईंको उत्तर','सही','','सर्भरमा समस्या भयो, फेरि प्रयास गर्नुहोस्']),
+  hi: mk(['छात्र आईडी','पासवर्ड','आईडी दर्ज करें','पासवर्ड दर्ज करें','लॉग इन करें','लॉग इन हो रहा है','परीक्षार्थी की जानकारी','परीक्षार्थी का नाम','नाम दर्ज करें','जन्म तिथि','परीक्षा की तारीख','देश','आगे बढ़ें','दिन','महीना','साल','परीक्षा शुरू होने वाली है...','समाप्त ▶ परिणाम','कुल परिणाम','उत्तीर्ण','अनुत्तीर्ण','आपका उत्तर','सही','','सर्वर में समस्या हुई, फिर कोशिश करें']),
+  ur: mk(['طالب علم آئی ڈی','پاس ورڈ','آئی ڈی درج کریں','پاس ورڈ درج کریں','لاگ ان کریں','لاگ ان ہو رہا ہے','امیدوار کی معلومات','امیدوار کا نام','نام درج کریں','تاریخ پیدائش','امتحان کی تاریخ','ملک','آگے بڑھیں','دن','مہینہ','سال','امتحان شروع ہونے والا ہے...','ختم ▶ نتیجہ','مجموعی نتیجہ','کامیاب','ناکام','آپ کا جواب','درست','','سرور میں مسئلہ ہوا، دوبارہ کوشش کریں']),
+  si: mk(['ශිෂ්‍ය ID','මුරපදය','ID ඇතුළත් කරන්න','මුරපදය ඇතුළත් කරන්න','ඇතුල් වන්න','ඇතුල් වෙමින්','අපේක්ෂකයාගේ තොරතුරු','අපේක්ෂකයාගේ නම','නම ඇතුළත් කරන්න','උපන් දිනය','විභාග දිනය','රට','ඉදිරියට','දිනය','මාසය','වර්ෂය','විභාගය ආරම්භ වෙමින් පවතී...','අවසන් ▶ ප්‍රතිඵල','සමස්ත ප්‍රතිඵලය','සමත්','අසමත්','ඔබේ පිළිතුර','නිවැරදි','','සේවාදායකයේ දෝෂයකි, නැවත උත්සාහ කරන්න']),
+  fil: mk(['Student ID','Password','Ilagay ang ID','Ilagay ang password','Mag-log in','Nagla-log in','Impormasyon ng kandidato','Pangalan ng kandidato','Ilagay ang pangalan','Petsa ng kapanganakan','Petsa ng pagsusulit','Bansa','Magpatuloy','Araw','Buwan','Taon','Magsisimula na ang pagsusulit...','Tapos ▶ Resulta','Kabuuang resulta','PASADO','BAGSAK','Sagot mo','Tama','','May problema sa server, subukan ulit']),
+  vi: mk(['Mã học viên','Mật khẩu','Nhập mã học viên','Nhập mật khẩu','Đăng nhập','Đang đăng nhập','Thông tin thí sinh','Tên thí sinh','Nhập họ tên','Ngày sinh','Ngày thi','Quốc gia','Tiếp tục','Ngày','Tháng','Năm','Bài thi sắp bắt đầu...','Kết thúc ▶ Kết quả','Kết quả chung','ĐẠT','KHÔNG ĐẠT','Câu trả lời của bạn','Đúng','','Lỗi máy chủ, vui lòng thử lại']),
+  id: mk(['ID siswa','Kata sandi','Masukkan ID','Masukkan kata sandi','Masuk','Sedang masuk','Informasi peserta','Nama peserta','Masukkan nama','Tanggal lahir','Tanggal ujian','Negara','Lanjutkan','Tanggal','Bulan','Tahun','Ujian akan segera dimulai...','Selesai ▶ Hasil','Hasil keseluruhan','LULUS','TIDAK LULUS','Jawaban Anda','Benar','','Terjadi kesalahan server, coba lagi']),
+  my: mk(['ကျောင်းသား ID','စကားဝှက်','ID ထည့်ပါ','စကားဝှက် ထည့်ပါ','ဝင်ရောက်ရန်','ဝင်ရောက်နေသည်','စာမေးပွဲဖြေဆိုသူ အချက်အလက်','စာမေးပွဲဖြေဆိုသူ အမည်','အမည် ထည့်ပါ','မွေးသက္ကရာဇ်','စာမေးပွဲ ရက်စွဲ','နိုင်ငံ','ရှေ့ဆက်ရန်','ရက်','လ','နှစ်','စာမေးပွဲ စတင်တော့မည်...','ပြီးပြီ ▶ ရလဒ်','စုစုပေါင်း ရလဒ်','အောင်','ကျ','သင့်အဖြေ','မှန်','','ဆာဗာ ပြဿနာ ဖြစ်ပါသည်၊ ထပ်ကြိုးစားပါ']),
+  km: mk(['លេខសម្គាល់សិស្ស','ពាក្យសម្ងាត់','បញ្ចូលលេខសម្គាល់','បញ្ចូលពាក្យសម្ងាត់','ចូលប្រើ','កំពុងចូល','ព័ត៌មានបេក្ខជន','ឈ្មោះបេក្ខជន','បញ្ចូលឈ្មោះ','ថ្ងៃខែឆ្នាំកំណើត','កាលបរិច្ឆេទប្រឡង','ប្រទេស','បន្ត','ថ្ងៃ','ខែ','ឆ្នាំ','ការប្រឡងជិតចាប់ផ្តើមហើយ...','បញ្ចប់ ▶ លទ្ធផល','លទ្ធផលសរុប','ជាប់','ធ្លាក់','ចម្លើយរបស់អ្នក','ត្រឹមត្រូវ','','មានបញ្ហាម៉ាស៊ីនមេ សូមព្យាយាមម្តងទៀត']),
+  th: mk(['รหัสนักเรียน','รหัสผ่าน','กรอกรหัสนักเรียน','กรอกรหัสผ่าน','เข้าสู่ระบบ','กำลังเข้าสู่ระบบ','ข้อมูลผู้สอบ','ชื่อผู้สอบ','กรอกชื่อ','วันเกิด','วันสอบ','ประเทศ','ดำเนินการต่อ','วัน','เดือน','ปี','การสอบกำลังจะเริ่ม...','เสร็จสิ้น ▶ ผลสอบ','ผลรวม','ผ่าน','ไม่ผ่าน','คำตอบของคุณ','ถูกต้อง','','เซิร์ฟเวอร์ขัดข้อง โปรดลองอีกครั้ง']),
+  mn: mk(['Суралцагчийн ID','Нууц үг','ID оруулна уу','Нууц үгээ оруулна уу','Нэвтрэх','Нэвтэрч байна','Шалгуулагчийн мэдээлэл','Шалгуулагчийн нэр','Нэрээ оруулна уу','Төрсөн огноо','Шалгалтын огноо','Улс','Үргэлжлүүлэх','Өдөр','Сар','Жил','Шалгалт удахгүй эхэлнэ...','Дууслаа ▶ Үр дүн','Нийт үр дүн','ТЭНЦСЭН','ТЭНЦЭЭГҮЙ','Таны хариулт','Зөв','','Серверийн алдаа гарлаа, дахин оролдоно уу']),
+  uz: mk(['Talaba ID','Parol','ID kiriting','Parolni kiriting','Kirish','Kirilmoqda','Abituriyent maʼlumotlari','Abituriyent ismi','Ismingizni kiriting','Tugʻilgan sana','Imtihon sanasi','Davlat','Davom etish','Kun','Oy','Yil','Imtihon tez orada boshlanadi...','Tugatish ▶ Natija','Umumiy natija','OʻTDI','OʻTMADI','Sizning javobingiz','Toʻgʻri','','Server xatosi, qayta urinib koʻring']),
+  ky: mk(['Студент ID','Сырсөз','ID жазыңыз','Сырсөздү жазыңыз','Кирүү','Кирип жатат','Экзамен тапшыруучунун маалыматы','Экзамен тапшыруучунун аты','Атыңызды жазыңыз','Туулган күнү','Экзамендин датасы','Өлкө','Улантуу','Күн','Ай','Жыл','Экзамен жакында башталат...','Аяктоо ▶ Жыйынтык','Жалпы жыйынтык','ӨТТҮ','ӨТКӨН ЖОК','Сиздин жообуңуз','Туура','','Сервер катасы, кайра аракет кылыңыз']),
+  lo: mk(['ລະຫັດນັກຮຽນ','ລະຫັດຜ່ານ','ປ້ອນລະຫັດນັກຮຽນ','ປ້ອນລະຫັດຜ່ານ','ເຂົ້າສູ່ລະບົບ','ກຳລັງເຂົ້າສູ່ລະບົບ','ຂໍ້ມູນຜູ້ເຂົ້າສອບ','ຊື່ຜູ້ເຂົ້າສອບ','ປ້ອນຊື່','ວັນເດືອນປີເກີດ','ວັນສອບເສັງ','ປະເທດ','ສືບຕໍ່','ວັນ','ເດືອນ','ປີ','ການສອບເສັງກຳລັງຈະເລີ່ມ...','ສຳເລັດ ▶ ຜົນ','ຜົນລວມ','ຜ່ານ','ບໍ່ຜ່ານ','ຄຳຕອບຂອງທ່ານ','ຖືກ','','ເຊີບເວີມີບັນຫາ, ກະລຸນາລອງໃໝ່']),
+  ms: mk(['ID pelajar','Kata laluan','Masukkan ID','Masukkan kata laluan','Log masuk','Sedang log masuk','Maklumat calon','Nama calon','Masukkan nama','Tarikh lahir','Tarikh peperiksaan','Negara','Teruskan','Hari','Bulan','Tahun','Peperiksaan akan bermula...','Tamat ▶ Keputusan','Keputusan keseluruhan','LULUS','GAGAL','Jawapan anda','Betul','','Ralat pelayan, sila cuba lagi']),
+  tg: mk(['ID-и донишҷӯ','Рамз','ID-ро ворид кунед','Рамзро ворид кунед','Ворид шудан','Ворид шуда истодааст','Маълумот дар бораи довталаб','Номи довталаб','Номро ворид кунед','Санаи таваллуд','Санаи имтиҳон','Кишвар','Идома додан','Рӯз','Моҳ','Сол','Имтиҳон ба наздикӣ оғоз мешавад...','Анҷом ▶ Натиҷа','Натиҷаи умумӣ','ГУЗАШТ','НАГУЗАШТ','Ҷавоби шумо','Дуруст','','Хатогии сервер, дубора кӯшиш кунед'])
+};
+
+const EXT = {
+  ne:['सेट','प्रयास {a}/{m}','उत्कृष्ट','सुरु गर्नुहोस्','फेरि दिनुहोस्','पूरा','फर्कनुहोस्','परीक्षा दिन चाहेको सेट छान्नुहोस्','प्रयोग भएका प्रयास: {u} / {t}','सेटको सूचीमा फर्कनुहोस्',''],
+  hi:['सेट','प्रयास {a}/{m}','सर्वश्रेष्ठ','शुरू करें','दोबारा दें','पूर्ण','वापस जाएँ','जो सेट देना चाहते हैं उसे चुनें','उपयोग किए गए प्रयास: {u} / {t}','सेट सूची पर वापस जाएँ',''],
+  ur:['سیٹ','کوشش {a}/{m}','بہترین','شروع کریں','دوبارہ دیں','مکمل','واپس','جو سیٹ دینا چاہتے ہیں اسے منتخب کریں','استعمال شدہ کوششیں: {u} / {t}','سیٹ کی فہرست پر واپس جائیں',''],
+  si:['සෙට්','උත්සාහය {a}/{m}','හොඳම','ආරම්භ කරන්න','නැවත කරන්න','සම්පූර්ණයි','ආපසු','ලිවීමට අවශ්‍ය සෙට් එක තෝරන්න','භාවිත කළ උත්සාහ: {u} / {t}','සෙට් ලැයිස්තුවට ආපසු',''],
+  fil:['Set','Pagsubok {a}/{m}','Pinakamataas','Simulan','Ulitin','Puno na','Bumalik','Piliin ang set na gusto mong kunin','Nagamit na pagsubok: {u} sa {t}','Bumalik sa listahan ng set',''],
+  vi:['Bộ đề','Lần thi {a}/{m}','Cao nhất','Bắt đầu','Thi lại','Hết lượt','Quay lại','Chọn bộ đề bạn muốn thi','Số lần đã dùng: {u}/{t}','Quay lại danh sách bộ đề',''],
+  id:['Set','Percobaan {a}/{m}','Terbaik','Mulai','Ulangi','Penuh','Kembali','Pilih set yang ingin dikerjakan','Percobaan terpakai: {u} dari {t}','Kembali ke daftar set',''],
+  my:['Set','အကြိမ် {a}/{m}','အကောင်းဆုံး','စတင်ရန်','ပြန်လုပ်ရန်','ပြည့်ပြီ','နောက်သို့','ဖြေလိုသော Set ကို ရွေးပါ','အသုံးပြုပြီး အကြိမ်: {u} / {t}','Set စာရင်းသို့ ပြန်သွားရန်',''],
+  km:['សំណុំ','ព្យាយាមលើកទី {a}/{m}','ល្អបំផុត','ចាប់ផ្តើម','ធ្វើម្តងទៀត','ពេញ','ត្រឡប់ក្រោយ','ជ្រើសរើសសំណុំដែលអ្នកចង់ប្រឡង','ចំនួនដែលបានប្រើ: {u} / {t}','ត្រឡប់ទៅបញ្ជីសំណុំ',''],
+  th:['ชุดที่','ครั้งที่ {a}/{m}','สูงสุด','เริ่ม','ทำซ้ำ','เต็มแล้ว','ย้อนกลับ','เลือกชุดข้อสอบที่ต้องการสอบ','ใช้สิทธิ์ไปแล้ว: {u} จาก {t}','กลับไปที่รายการชุด',''],
+  mn:['Багц','Оролдлого {a}/{m}','Хамгийн сайн','Эхлүүлэх','Дахин өгөх','Дүүрсэн','Буцах','Өгөхийг хүссэн багцаа сонгоно уу','Ашигласан оролдлого: {u} / {t}','Багцын жагсаалт руу буцах',''],
+  uz:['Toʻplam','{a}/{m}-urinish','Eng yaxshi','Boshlash','Qayta topshirish','Toʻldi','Orqaga','Topshirmoqchi boʻlgan toʻplamni tanlang','Ishlatilgan urinishlar: {u} / {t}','Toʻplamlar roʻyxatiga qaytish',''],
+  ky:['Топтом','Аракет {a}/{m}','Эң жакшы','Баштоо','Кайра тапшыруу','Толду','Артка','Тапшыргыңыз келген топтомду тандаңыз','Колдонулган аракет: {u} / {t}','Топтомдор тизмесине кайтуу',''],
+  lo:['ຊຸດ','ຄັ້ງທີ {a}/{m}','ດີທີ່ສຸດ','ເລີ່ມ','ເຮັດຄືນ','ເຕັມແລ້ວ','ກັບຄືນ','ເລືອກຊຸດທີ່ຕ້ອງການສອບ','ໃຊ້ສິດໄປແລ້ວ: {u} / {t}','ກັບໄປລາຍການຊຸດ',''],
+  ms:['Set','Percubaan {a}/{m}','Terbaik','Mula','Cuba semula','Penuh','Kembali','Pilih set yang anda mahu ambil','Percubaan digunakan: {u} daripada {t}','Kembali ke senarai set',''],
+  tg:['Маҷмӯа','Кӯшиши {a}/{m}','Беҳтарин','Оғоз','Бозтоп','Пур','Бозгашт','Маҷмӯаеро, ки мехоҳед супоред, интихоб кунед','Кӯшишҳои истифодашуда: {u} / {t}','Бозгашт ба феҳристи маҷмӯаҳо','']
+};
+Object.keys(EXT).forEach(l=>{
+  Object.assign(DICT[l], mk2(EXT[l]));
+  delete DICT[l].confirmNote;
+  delete DICT[l].best;
+});
+
+const LOGOUT_T = {ne:'लगआउट',hi:'लॉग आउट',ur:'لاگ آؤٹ',si:'ඉවත් වන්න',fil:'Mag-log out',vi:'Đăng xuất',id:'Keluar',my:'ထွက်ရန်',km:'ចាកចេញ',th:'ออกจากระบบ',mn:'Гарах',uz:'Chiqish',ky:'Чыгуу',lo:'ອອກຈາກລະບົບ',ms:'Log keluar',tg:'Баромадан'};
+Object.keys(LOGOUT_T).forEach(l=>{ DICT[l].logout = '🚪 ' + LOGOUT_T[l]; });
+
+const COUNTRIES = [
+  ['Bangladesh','🇧🇩','বাংলাদেশ','バングラデシュ'],
+  ['Nepal','🇳🇵','নেপাল','ネパール'],
+  ['India','🇮🇳','ভারত','インド'],
+  ['Pakistan','🇵🇰','পাকিস্তান','パキスタン'],
+  ['Sri Lanka','🇱🇰','শ্রীলঙ্কা','スリランカ'],
+  ['Philippines','🇵🇭','ফিলিপাইন','フィリピン'],
+  ['Vietnam','🇻🇳','ভিয়েতনাম','ベトナム'],
+  ['Indonesia','🇮🇩','ইন্দোনেশিয়া','インドネシア'],
+  ['Myanmar','🇲🇲','মিয়ানমার','ミャンマー'],
+  ['Cambodia','🇰🇭','কম্বোডিয়া','カンボジア'],
+  ['Thailand','🇹🇭','থাইল্যান্ড','タイ'],
+  ['Mongolia','🇲🇳','মঙ্গোলিয়া','モンゴル'],
+  ['Uzbekistan','🇺🇿','উজবেকিস্তান','ウズベキスタン'],
+  ['Kyrgyzstan','🇰🇬','কিরগিজস্তান','キルギス'],
+  ['Laos','🇱🇦','লাওস','ラオス'],
+  ['Malaysia','🇲🇾','মালয়েশিয়া','マレーシア'],
+  ['Tajikistan','🇹🇯','তাজিকিস্তান','タジキスタン'],
+  ['Other','🌍','অন্যান্য','その他']
+];
+
+let LANG = 'en';
+try {
+  const saved = localStorage.getItem('civil_ui_lang');
+  if(saved && DICT[saved]) LANG = saved;
+} catch(e){}
+
+function t(key, params){
+  const d = DICT[LANG];
+  let s = (d && d[key] !== undefined) ? d[key] : EN[key];
+  if(s === undefined) s = key;
+  if(params){
+    for(const k in params){ s = s.split('{'+k+'}').join(params[k]); }
+  }
+  return s;
+}
+
+function trServerMsg(msg){
+  if(!msg) return t('loginFailed');
+  if(LANG === 'bn') return msg;
+  let k = null, n = '';
+  if(msg.indexOf('লক') !== -1) k = 'smLocked';
+  else if(msg.indexOf('মেয়াদ') !== -1) k = 'smExpired';
+  else if(msg.indexOf('অন্য ডিভাইস') !== -1) k = 'smDevice';
+  else if(msg.indexOf('পাসওয়ার্ড ভুল') !== -1){
+    k = 'smWrong';
+    const m = msg.match(/বাকি চেষ্টা:\s*(\d+)/);
+    n = m ? m[1] : '';
+  }
+  else if(msg.indexOf('পরীক্ষা দেওয়া শেষ') !== -1) k = 'smFull';
+  else if(msg.indexOf('জন্য নয়') !== -1) k = 'smNotYours';
+  else if(msg.indexOf('পাওয়া যায়নি') !== -1 || msg.indexOf('খুঁজে') !== -1) k = 'smNotFound';
+  if(!k) return msg;
+  return '❌ ' + t(k, {n: n});
+}
+
+function countryLabel(val){
+  const row = COUNTRIES.find(c => c[0] === val);
+  if(!row) return val;
+  const name = LANG === 'bn' ? row[2] : (LANG === 'ja' ? row[3] : row[0]);
+  return row[1] + ' ' + name;
+}
+
+function fillLangSelects(){
+  document.querySelectorAll('.lang-select').forEach(sel=>{
+    if(!sel.options.length){
+      LANG_LIST.forEach(l=>{
+        const o = document.createElement('option');
+        o.value = l[0];
+        o.textContent = l[1] + '  ' + l[2];
+        sel.appendChild(o);
+      });
+    }
+    sel.value = LANG;
+  });
+}
+
 function fillDobSelects(){
   const daySel = document.getElementById('dobDay');
   const monSel = document.getElementById('dobMonth');
   const yrSel = document.getElementById('dobYear');
-  daySel.innerHTML = '<option value="">দিন</option>' + Array.from({length:31},(_,i)=>`<option>${i+1}</option>`).join('');
-  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  monSel.innerHTML = '<option value="">মাস</option>' + months.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');
+  const oldD = daySel.value, oldM = monSel.value, oldY = yrSel.value;
+
+  daySel.innerHTML = `<option value="">${t('dayLbl')}</option>` +
+    Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');
+
+  const monthsEn = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  monSel.innerHTML = `<option value="">${t('monthLbl')}</option>` +
+    monthsEn.map((m,i)=>{
+      const label = LANG==='en' ? m : (LANG==='ja' ? (i+1)+'月' : String(i+1));
+      return `<option value="${i+1}">${label}</option>`;
+    }).join('');
+
   const nowYear = new Date().getFullYear();
-  let yrs = '<option value="">বছর</option>';
-  for(let y=nowYear-15; y>=nowYear-65; y--){ yrs += `<option>${y}</option>`; }
+  let yrs = `<option value="">${t('yearLbl')}</option>`;
+  for(let y=nowYear-15; y>=nowYear-65; y--){ yrs += `<option value="${y}">${y}</option>`; }
   yrSel.innerHTML = yrs;
+
+  daySel.value = oldD; monSel.value = oldM; yrSel.value = oldY;
+}
+
+function fillCountrySelect(){
+  const sel = document.getElementById('candCountry');
+  const old = sel.value || 'Bangladesh';
+  sel.innerHTML = COUNTRIES.map(c => `<option value="${c[0]}">${countryLabel(c[0])}</option>`).join('');
+  sel.value = old;
+}
+
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = (LANG === 'ur') ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    el.innerHTML = t(el.getAttribute('data-i18n'));
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+    el.placeholder = t(el.getAttribute('data-i18n-ph'));
+  });
+  fillLangSelects();
+  fillDobSelects();
+  fillCountrySelect();
+  if(curScreen === 'setScreen' && session) renderList();
+  if(curScreen === 'confirmScreen') renderConfirm();
+}
+
+function setLang(l){
+  LANG = DICT[l] ? l : 'en';
+  try { localStorage.setItem('civil_ui_lang', LANG); } catch(e){}
+  applyLang();
 }
 
 /* ================== STATE ================== */
 let session = null;
 let studentId = '';
+let studentPw = '';
 let currentSet = null;
+let chosenSet = null;
+let currentAttempt = 1;
 let questions = [];
 let answers = [];
 let timerInterval = null;
 let secondsLeft = 0;
 let submitted = false;
 let candidateInfo = null;
-let pendingQuestionsResp = null; // countdown চলাকালীন ব্যাকগ্রাউন্ডে লোড হওয়া প্রশ্ন
+let pendingQuestionsResp = null;
+let curScreen = 'loginScreen';
+
+const SCREENS = ['loginScreen','candScreen','setScreen','confirmScreen','countdownScreen'];
+function showScreen(id){
+  curScreen = id;
+  SCREENS.forEach(s=>{ document.getElementById(s).style.display = (s===id) ? 'flex' : 'none'; });
+  document.getElementById('testWrap').style.display = 'none';
+  document.getElementById('reportWrap').style.display = 'none';
+  window.scrollTo(0,0);
+}
+
+/* ================== SAVED LOGIN ================== */
+const SESSION_KEY = 'civil_session';
+function saveSession(){
+  try { localStorage.setItem(SESSION_KEY, JSON.stringify({id: studentId, pw: studentPw})); } catch(e){}
+}
+function loadSession(){
+  try {
+    const s = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+    return (s && s.id && s.pw) ? s : null;
+  } catch(e){ return null; }
+}
+function clearSession(){
+  try { localStorage.removeItem(SESSION_KEY); } catch(e){}
+}
+function saveCand(){
+  try { localStorage.setItem('civil_cand_' + studentId, JSON.stringify(candidateInfo)); } catch(e){}
+}
+function loadCand(){
+  try { return JSON.parse(localStorage.getItem('civil_cand_' + studentId) || 'null'); } catch(e){ return null; }
+}
 
 /* ================== INIT ================== */
 window.addEventListener('DOMContentLoaded', () => {
-  fillDobSelects();
-  const savedCand = localStorage.getItem('civil_candidate_info');
-  if(savedCand){ try{ candidateInfo = JSON.parse(savedCand); }catch(e){} }
+  document.getElementById('setList').addEventListener('click', function(e){
+    const b = e.target.closest('.set-btn');
+    if(b) chooseSet(b.getAttribute('data-set'));
+  });
+  applyLang();
+  tryAutoLogin();
 });
 
 /* ================== LOGIN ================== */
+function enterAfterAuth(){
+  candidateInfo = loadCand();
+  if(candidateInfo){
+    showScreen('setScreen');
+    renderList();
+  } else {
+    const nameEl = document.getElementById('candName');
+    if(!nameEl.value && session && session.name && session.name !== studentId){
+      nameEl.value = session.name;
+    }
+    showScreen('candScreen');
+  }
+}
+
 async function doLogin(e){
   e.preventDefault();
   const id = document.getElementById('loginId').value.trim();
@@ -304,26 +745,61 @@ async function doLogin(e){
   const errBox = document.getElementById('loginError');
   const btn = document.getElementById('loginBtn');
   errBox.textContent = '';
-  btn.disabled = true; btn.textContent = 'যাচাই হচ্ছে...';
+  btn.disabled = true; btn.textContent = t('loggingIn');
   try{
     const resp = await apiCall({ action:'login', id, password: pass, browserToken: getBrowserToken() });
     if(!resp.ok){
-      errBox.textContent = resp.error || 'লগইন ব্যর্থ হয়েছে';
-      btn.disabled = false; btn.textContent = '🔒 প্রবেশ করুন';
+      errBox.textContent = (LANG === 'bn' ? '' : '') + trServerMsg(resp.error);
+      btn.disabled = false; btn.textContent = t('loginBtn');
       return;
     }
     session = resp;
     studentId = id;
-    document.getElementById('loginScreen').style.display = 'none';
-    document.getElementById('candScreen').style.display = 'flex';
+    studentPw = pass;
+    saveSession();
+    enterAfterAuth();
   }catch(err){
-    errBox.textContent = '⚠️ সার্ভারে যোগাযোগ করা যাচ্ছে না, আবার চেষ্টা করো';
-    btn.disabled = false; btn.textContent = '🔒 প্রবেশ করুন';
+    errBox.textContent = t('serverErr');
   }
+  btn.disabled = false; btn.textContent = t('loginBtn');
+}
+
+async function tryAutoLogin(){
+  const s = loadSession();
+  if(!s) return;
+  studentId = s.id;
+  studentPw = s.pw;
+  document.getElementById('loginId').value = s.id;
+  document.getElementById('loginPass').value = s.pw;
+  const btn = document.getElementById('loginBtn');
+  const errBox = document.getElementById('loginError');
+  btn.disabled = true; btn.textContent = t('loggingIn');
+  try{
+    const resp = await apiCall({ action:'login', id: s.id, password: s.pw, browserToken: getBrowserToken() });
+    if(resp.ok){
+      session = resp;
+      enterAfterAuth();
+    } else {
+      clearSession();
+      document.getElementById('loginPass').value = '';
+      errBox.textContent = trServerMsg(resp.error);
+    }
+  }catch(err){
+    errBox.textContent = t('serverErr');
+  }
+  btn.disabled = false; btn.textContent = t('loginBtn');
 }
 
 function logout(){
+  clearSession();
   location.reload();
+}
+
+async function refreshSession(){
+  try{
+    const r = await apiCall({ action:'login', id: studentId, password: studentPw, browserToken: getBrowserToken() });
+    if(r && r.ok){ session = r; }
+  }catch(e){}
 }
 
 /* ================== CANDIDATE INFO ================== */
@@ -340,54 +816,83 @@ function saveCandidateInfo(e){
     country: document.getElementById('candCountry').value,
     reg: 'REG' + Date.now().toString().slice(-8)
   };
-  localStorage.setItem('civil_candidate_info', JSON.stringify(candidateInfo));
-  document.getElementById('candScreen').style.display = 'none';
-  showSetScreen();
+  saveCand();
+  showScreen('setScreen');
+  renderList();
 }
 
-/* ================== SET SELECTION ================== */
-function showSetScreen(){
-  document.getElementById('setScreen').style.display = 'flex';
-  document.getElementById('welcomeName').textContent = 'স্বাগতম, ' + (candidateInfo?.name || session.name || studentId);
-  document.getElementById('maxAttemptsLbl').textContent = session.maxAttempts || 3;
-
-  const list = document.getElementById('setList');
+/* ================== SET LIST ================== */
+function renderList(){
+  if(!session) return;
   const allowed = session.allowedSets || [];
   const attempts = session.setAttempts || {};
   const results = session.setResults || {};
   const maxAtt = session.maxAttempts || 3;
 
-  list.innerHTML = allowed.map(setNo=>{
-    const used = attempts[setNo] || 0;
-    const r = results[setNo];
-    let tag = `<span class="tag new">নতুন</span>`;
+  let used = 0;
+  allowed.forEach(s => { used += Number(attempts[s] || 0); });
+  const totalAttempts = allowed.length * maxAtt;
+
+  const nm = (candidateInfo && candidateInfo.name) || session.name || studentId;
+  document.getElementById('listName').textContent = '👤 ' + t('welcome', {n: nm});
+  document.getElementById('listUsage').textContent = t('usage', {u: used, t: totalAttempts});
+
+  const pickEl = document.getElementById('listPick');
+  const listEl = document.getElementById('setList');
+
+  if(!allowed.length){
+    pickEl.textContent = t('noSets');
+    listEl.innerHTML = '';
+    return;
+  }
+  pickEl.innerHTML = (used >= totalAttempts) ? t('doneNote') : t('pick');
+
+  listEl.innerHTML = allowed.map(s=>{
+    const n = Number(attempts[s] || 0);
+    const r = results[s];
+    const full = n >= maxAtt;
+    let meta = `<div class="set-meta">${t('attempt', {a: n, m: maxAtt})}</div>`;
     if(r){
-      tag = `<span class="tag ${r.passed?'pass':'fail'}">${r.passed?'✓ PASS':'✗ FAIL'} ${r.score}%</span>`;
+      const ok = !!r.passed;
+      meta += `<div class="set-meta">${r.score}% · <span class="${ok?'ok':'no'}">${ok ? t('pass') : t('fail')}</span></div>`;
     }
-    let disabled = '';
-    if(used >= maxAtt){
-      disabled = 'disabled';
-      tag += ` <span class="tag fail">শেষ</span>`;
-    }
-    return `<div class="set-btn ${disabled}" onclick="beginCountdown('${setNo}')">
-      <span>📄 Set ${setNo} <small style="font-weight:600;color:#8a6f45;">(${used}/${maxAtt} বার)</small></span>
-      ${tag}
-    </div>`;
-  }).join('') || '<p style="font-size:13px;color:#8a6f45;">তোমার জন্য কোনো Set বরাদ্দ করা হয়নি — এডমিনের সাথে যোগাযোগ করো</p>';
+    const right = full
+      ? `<span class="set-full">🔒 ${t('full')}</span>`
+      : `<button type="button" class="set-btn" data-set="${s}">${n === 0 ? t('start') : t('retry')}</button>`;
+    return `<div class="set-row ${full?'full':''}"><div><div class="set-name">${t('set')} ${s}</div>${meta}</div>${right}</div>`;
+  }).join('');
+}
+
+function chooseSet(setNo){
+  chosenSet = setNo;
+  renderConfirm();
+  showScreen('confirmScreen');
+}
+
+function renderConfirm(){
+  if(!session || chosenSet === null) return;
+  const attempts = session.setAttempts || {};
+  const maxAtt = session.maxAttempts || 3;
+  const n = Number(attempts[chosenSet] || 0);
+  document.getElementById('confTitle').textContent = t('set') + ' ' + chosenSet;
+  document.getElementById('confAtt').textContent = t('attempt', {a: n + 1, m: maxAtt});
+  document.getElementById('confTime').textContent = t('examTime', {m: session.examMinutes || 40});
+  document.getElementById('confNote').textContent = t('confirmNote');
+}
+
+function confirmStart(){
+  beginCountdown(chosenSet);
 }
 
 /* ================== COUNTDOWN + BACKGROUND QUESTION LOAD ================== */
 function beginCountdown(setNo){
-  document.getElementById('setError').textContent = '';
   currentSet = setNo;
-  document.getElementById('setScreen').style.display = 'none';
-  document.getElementById('countdownScreen').style.display = 'flex';
+  showScreen('countdownScreen');
   pendingQuestionsResp = null;
 
-  // countdown শুরু হওয়ার সাথে সাথেই ব্যাকগ্রাউন্ডে আসল প্রশ্ন আনা শুরু হয়ে যায়
   apiCall({ action:'getQuestions', id: studentId, setNumber: setNo })
     .then(resp => { pendingQuestionsResp = resp; })
-    .catch(() => { pendingQuestionsResp = { ok:false, error:'সার্ভারে যোগাযোগ করা যাচ্ছে না' }; });
+    .catch(() => { pendingQuestionsResp = { ok:false, error:'' }; });
 
   runCountdown();
 }
@@ -397,36 +902,41 @@ function runCountdown(){
   const numEl = document.getElementById('countdownNum');
   const subEl = document.getElementById('countdownSub');
   numEl.textContent = n;
+  subEl.textContent = t('cdLoading');
   const iv = setInterval(async ()=>{
     n--;
     if(n <= 0){
       clearInterval(iv);
-      // countdown শেষ, প্রশ্ন এখনো না এলে সামান্য অপেক্ষা করো
+      subEl.textContent = t('cdPrep');
       let waited = 0;
       while(!pendingQuestionsResp && waited < 8000){
         await new Promise(r=>setTimeout(r,300));
         waited += 300;
       }
-      document.getElementById('countdownScreen').style.display = 'none';
-
       const resp = pendingQuestionsResp;
-      if(!resp || !resp.ok){
-        document.getElementById('setError').textContent = (resp && resp.error) || 'প্রশ্ন লোড করা যায়নি, আবার চেষ্টা করো';
-        document.getElementById('setScreen').style.display = 'flex';
+      if(!resp || !resp.ok || !(resp.questions && resp.questions.length)){
+        const em = (resp && resp.error) ? trServerMsg(resp.error) : t('loadFail');
+        alert(em);
+        await refreshSession();
+        showScreen('setScreen');
+        renderList();
         return;
       }
-      questions = resp.questions || [];
+      questions = resp.questions;
       answers = new Array(questions.length).fill(null);
       submitted = false;
+      currentAttempt = resp.attemptNumber || 1;
+      document.getElementById('countdownScreen').style.display = 'none';
       document.getElementById('testWrap').style.display = 'block';
       document.getElementById('setNoLabel').textContent = currentSet;
       document.getElementById('checkoutBar').style.display = 'block';
       buildQuestionList();
-      startTimer((resp.examMinutes || 40) * 60);
+      startTimer((resp.examMinutes || session.examMinutes || 40) * 60);
+      window.scrollTo(0,0);
       return;
     }
     numEl.textContent = String(n).padStart(2,'0');
-    subEl.textContent = n > 3 ? 'প্রশ্ন লোড হচ্ছে...' : 'প্রস্তুত হও...';
+    subEl.textContent = n > 3 ? t('cdLoading') : t('cdReady');
   }, 1000);
 }
 
@@ -457,7 +967,7 @@ function buildQuestionList(){
   wrap.innerHTML = questions.map((q,qi)=>`
     <div class="qcard">
       <div class="qbubble">${String(qi+1).padStart(2,'0')}</div>
-      ${q.image ? `<div class="photo-evid"><img src="${driveImageUrl(q.image)}"><div class="tag">📷 PHOTO EVIDENCE</div></div>` : ''}
+      ${q.image ? `<div class="photo-evid"><img src="${driveImageUrl(q.image)}" alt="${t('photoAlt')}"><div class="tag">📷 PHOTO EVIDENCE</div></div>` : ''}
       <div class="qtext">${parseFurigana(q.text)}</div>
       <div class="opts">
         ${q.options.map((o,oi)=>`
@@ -493,7 +1003,7 @@ async function submitExam(auto){
   if(!auto){
     const answered = answers.filter(a=>a!==null).length;
     if(answered < questions.length){
-      if(!confirm(`তুমি ${questions.length - answered}টা প্রশ্নের উত্তর দাওনি। তবুও জমা দিতে চাও?`)) return;
+      if(!confirm(t('confirmUnanswered', {n: questions.length - answered}))) return;
     }
   }
   submitted = true;
@@ -512,25 +1022,24 @@ async function submitExam(auto){
       if(answers[qi]!==null){
         document.getElementById('opt-'+qi+'-'+answers[qi])?.classList.add('wrong-reveal');
       }
-      const givenTxt = answers[qi]!==null ? BADGE[answers[qi]]+') '+(q.options[answers[qi]]||'').replace(/\[[^\]]+\]/g,'') : 'উত্তর দাওনি';
+      const givenTxt = answers[qi]!==null ? BADGE[answers[qi]]+') '+(q.options[answers[qi]]||'').replace(/\[[^\]]+\]/g,'') : t('noAnswer');
       const correctTxt = BADGE[correctIdx]+') '+(q.options[correctIdx]||'').replace(/\[[^\]]+\]/g,'');
       const fb = document.getElementById('fb-'+qi);
-      fb.innerHTML = `<div class="feedback-box">⚠️ তোমার উত্তর: ${givenTxt} — সঠিক: ${correctTxt}</div>`;
-      wrongList.push({ num:qi+1, qtext:q.text.replace(/\[[^\]]+\]/g,''), given:givenTxt, correct:correctTxt });
+      if(fb) fb.innerHTML = `<div class="feedback-box">⚠️ ${t('yourAns')}: ${givenTxt} — ${t('correctAns')}: ${correctTxt}</div>`;
+      wrongList.push({ num:qi+1, qtext:String(q.text).replace(/\[[^\]]+\]/g,''), given:givenTxt, correct:correctTxt });
     }
   });
   const scorePct = Math.round((correct/questions.length)*100);
   const localPassed = scorePct >= PASS_MARK_ACTUAL;
 
-  document.getElementById('qList').insertAdjacentHTML('afterend', `<div class="loading" id="submitLoading">ফলাফল জমা হচ্ছে...</div>`);
+  document.getElementById('qList').insertAdjacentHTML('afterend', `<div class="loading" id="submitLoading">${t('submitting')}</div>`);
 
-  // সার্ভার দেরি করলে বা রেসপন্স না পড়া গেলেও ১২ সেকেন্ড পর লোকাল স্কোর দিয়ে রেজাল্ট দেখিয়ে দাও
   let reportShown = false;
   const fallbackTimer = setTimeout(()=>{
     if(!reportShown){
       reportShown = true;
       document.getElementById('submitLoading')?.remove();
-      showReport(scorePct, localPassed, correct, wrongList);
+      finishReport(scorePct, localPassed, correct, wrongList, null);
     }
   }, 12000);
 
@@ -549,16 +1058,26 @@ async function submitExam(auto){
       document.getElementById('submitLoading')?.remove();
       const finalPct = (resp && resp.ok && resp.displayPct !== undefined) ? resp.displayPct : scorePct;
       const finalPassed = (resp && resp.ok) ? finalPct >= PASS_MARK_ACTUAL : localPassed;
-      showReport(finalPct, finalPassed, correct, wrongList);
+      finishReport(finalPct, finalPassed, correct, wrongList, resp);
     }
   }catch(err){
     clearTimeout(fallbackTimer);
     if(!reportShown){
       reportShown = true;
       document.getElementById('submitLoading')?.remove();
-      showReport(scorePct, localPassed, correct, wrongList);
+      finishReport(scorePct, localPassed, correct, wrongList, null);
     }
   }
+}
+
+function finishReport(pct, passed, correct, wrongList, resp){
+  session.setAttempts = session.setAttempts || {};
+  session.setResults = session.setResults || {};
+  const att = (resp && resp.ok && resp.attemptsUsed) ? resp.attemptsUsed : (Number(session.setAttempts[currentSet] || 0) + 1);
+  session.setAttempts[currentSet] = att;
+  session.setResults[currentSet] = { score: pct, total: 100, passed: passed };
+  currentAttempt = att;
+  showReport(pct, passed, correct, wrongList);
 }
 
 /* ================== RESULT REPORT ================== */
@@ -568,79 +1087,75 @@ function showReport(scorePct, passed, correct, wrongList){
   wrap.style.display = 'block';
 
   const ci = candidateInfo || {};
+  const maxAtt = (session && session.maxAttempts) || 3;
 
   const reviewHtml = wrongList.length ? `
     <div class="rep-card">
-      <div class="rep-h">📝 ভুল হওয়া প্রশ্নের রিভিউ</div>
+      <div class="rep-h">${t('reviewTitle')}</div>
       ${wrongList.map(w=>`
         <div class="review-item">
           <div class="rq">Q${String(w.num).padStart(2,'0')}. ${w.qtext}</div>
-          <div class="ra">তোমার উত্তর: ${w.given}</div>
-          <div class="rc">সঠিক উত্তর: ${w.correct}</div>
+          <div class="ra">${t('yourAns')}: ${w.given}</div>
+          <div class="rc">${t('correctAns2')}: ${w.correct}</div>
         </div>
       `).join('')}
     </div>` : '';
 
   wrap.innerHTML = `
     <div class="rep-card">
-      <div class="rep-h">🧑 Candidate Information</div>
-      <div class="rep-row"><span>Registration No.</span><span>${ci.reg||'-'}</span></div>
-      <div class="rep-row"><span>Candidate Name</span><span>${ci.name||studentId}</span></div>
-      <div class="rep-row"><span>Country</span><span>${ci.country||'-'}</span></div>
-      <div class="rep-row"><span>Date of Birth</span><span>${ci.dob||'-'}</span></div>
-      <div class="rep-row"><span>Exam Date</span><span>${ci.examDate||'-'}</span></div>
-      <div class="rep-row"><span>Test Type</span><span>Construction Civil — Set ${currentSet}</span></div>
-      <div class="rep-row"><span>Test Mode</span><span>CBT (Computer Based Test)</span></div>
+      <div class="rep-h">${t('repCand')}</div>
+      <div class="rep-row"><span>${t('regNo')}</span><span>${ci.reg||'-'}</span></div>
+      <div class="rep-row"><span>${t('repName')}</span><span>${ci.name||studentId}</span></div>
+      <div class="rep-row"><span>${t('repCountry')}</span><span>${ci.country ? countryLabel(ci.country) : '-'}</span></div>
+      <div class="rep-row"><span>${t('repDob')}</span><span>${ci.dob||'-'}</span></div>
+      <div class="rep-row"><span>${t('repExamDate')}</span><span>${ci.examDate||'-'}</span></div>
+      <div class="rep-row"><span>${t('repSet')}</span><span>${currentSet}</span></div>
+      <div class="rep-row"><span>${t('repAttempt')}</span><span>${currentAttempt}/${maxAtt}</span></div>
+      <div class="rep-row"><span>${t('repType')}</span><span>Construction Civil</span></div>
+      <div class="rep-row"><span>${t('repMode')}</span><span>${t('repModeVal')}</span></div>
     </div>
 
     <div class="rep-card score-wrap">
-      <div class="rep-h" style="justify-content:center;">📊 Overall Result</div>
+      <div class="rep-h" style="justify-content:center;">${t('overall')}</div>
       <div class="score-num">${scorePct}<small>/100</small></div>
-      <div class="result-tag ${passed?'pass':'fail'}">${passed?'✓ PASS':'✗ FAILED'}</div>
+      <div class="result-tag ${passed?'pass':'fail'}">${passed ? t('pass') : t('fail')}</div>
       <div class="gauge-wrap">
         <div class="gauge-track"><div class="gauge-pin" style="left:${scorePct}%;"></div></div>
         <div class="gauge-scale"><span>0</span><span>100</span></div>
-        <div class="gauge-pass-lbl">Passing Score: ${PASS_MARK_DISPLAY}%</div>
+        <div class="gauge-pass-lbl">${t('passScore')}: ${PASS_MARK_DISPLAY}%</div>
       </div>
     </div>
 
     <div class="rep-card">
-      <div class="rep-h">📈 Performance</div>
+      <div class="rep-h">${t('perf')}</div>
       <div style="text-align:center;font-weight:800;color:var(--brown-dk);font-size:13.5px;">🏗️ Construction Civil</div>
       <div class="section-bar-track"><div class="section-bar-fill" style="width:${scorePct}%;"></div></div>
-      <div class="section-pct">${scorePct}% <span style="font-weight:600;color:#8a6f45;font-size:12px;">(${correct}/${questions.length} সঠিক)</span></div>
+      <div class="section-pct">${scorePct}% <span style="font-weight:600;color:#8a6f45;font-size:12px;">${t('correctCount', {c: correct, n: questions.length})}</span></div>
     </div>
 
     <div class="rep-card">
-      <div class="rep-h">⭐ About Your Performance</div>
-      <div class="comment-text">${passed
-        ? 'তোমার স্কোর পাস মার্কের উপরে — খুব ভালো করেছ! এভাবে চর্চা চালিয়ে যাও।'
-        : 'তোমার স্কোর এখনো পাস মার্কে পৌঁছায়নি। ভুল হওয়া প্রশ্নগুলো আবার পড়ো এবং আবার চেষ্টা করো।'}
-      </div>
-      <div class="disclaimer">* এটা একটা mock test result। এটা official JFT/SSW certificate না।</div>
+      <div class="rep-h">${t('aboutPerf')}</div>
+      <div class="comment-text">${passed ? t('passComment') : t('failComment')}</div>
+      <div class="disclaimer">${t('disclaimer')}</div>
     </div>
 
     ${reviewHtml}
 
-    <button class="retry-btn" onclick="backToSets()">📄 Set লিস্টে ফিরে যাও</button>
+    <button type="button" class="retry-btn" onclick="backToList()">${t('backToList')}</button>
 
     <div class="tally-foot">📲 JFT & SSW SKILLS MOCK TEST · WhatsApp 01410 530650</div>
   `;
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
-async function backToSets(){
-  document.getElementById('reportWrap').style.display = 'none';
-  await silentRefreshSession();
-}
-
-async function silentRefreshSession(){
-  document.getElementById('setScreen').style.display = 'none';
-  document.getElementById('setError').textContent = '';
-  document.getElementById('candScreen').style.display = 'none';
-  document.getElementById('countdownScreen').style.display = 'none';
-  document.getElementById('testWrap').style.display = 'none';
-  showSetScreen();
+async function backToList(){
+  clearInterval(timerInterval);
+  document.getElementById('qList').innerHTML = '';
+  document.getElementById('reportWrap').innerHTML = '';
+  showScreen('setScreen');
+  renderList();
+  await refreshSession();
+  if(curScreen === 'setScreen') renderList();
 }
 </script>
 </body>
